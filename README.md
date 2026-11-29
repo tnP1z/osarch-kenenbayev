@@ -52,6 +52,6 @@ Week __ — `____` : [tools/____.md](tools/)
 | labs/lab04-storage | Claude AI| Lab 5 — guidance through the diagnosis, checking candidate encodings, fix.sh and README drafted from my own outputs and screenshots |
 | tickets/ticket2-office-spec | Claude AI | Ticket 2 — price research at Kazakh vendors, budget calculation, drafts of README, builds.md and budget.csv; screenshots, PCPartPicker lists and the peer check done by me |
 | labs/lab06-processes | Claude AI | Lab 6 — step-by-step guidance, choosing a process present on both guests, README drafted from my own screenshots and outputs |
-
+| labs\lab07-cli-dojo | Claude AI | Lab 7 — commands for the challenges, troubleshooting, README drafted from my own output file |
 > Declaring this costs nothing. Not declaring it, when it comes up at the
 > defence, costs the assignment.

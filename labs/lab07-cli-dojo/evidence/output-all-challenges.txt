@@ -1,0 +1,273 @@
+===== #01 ===== 
+C:\lab07 
+===== #02 ===== 
+desktop-s6bo41n\kadik
+===== #03 ===== 
+A subdirectory or file C:\dojo\logs\old already exists.
+Error occurred while processing: C:\dojo\logs\old.
+===== #04 ===== 
+dojo started
+16:37:42,85
+===== #05 ===== 
+C:\Windows\System32\PING.EXE
+
+===== #07 ===== 
+152
+===== #06 ===== 
+IPv4 Address. . . . . . . . . . . : 192.168.174.139(Preferred)
+===== #08 ===== 
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+Notepad.exe                   5488 Console                    1    127ÿ268 K
+Notepad.exe                   9388 Console                    1    103ÿ232 K
+Notepad.exe                   6828 Console                    1     17ÿ908 K
+SUCCESS: Sent termination signal to the process with PID 5488.
+===== #09 ===== 
+ERROR disk quota exceeded for user1 
+ERROR disk quota exceeded for user2 
+ERROR disk quota exceeded for user3 
+ERROR disk quota exceeded for user4 
+ERROR disk quota exceeded for user5 
+ERROR disk quota exceeded for user6 
+ERROR disk quota exceeded for user7 
+ERROR disk quota exceeded for user1 
+ERROR disk quota exceeded for user2 
+ERROR disk quota exceeded for user3 
+ERROR disk quota exceeded for user4 
+ERROR disk quota exceeded for user5 
+ERROR disk quota exceeded for user6 
+ERROR disk quota exceeded for user7 
+===== #09 (redo after fixing app.log) ===== 
+ERROR disk quota exceeded for user1 
+ERROR disk quota exceeded for user2 
+ERROR disk quota exceeded for user3 
+ERROR disk quota exceeded for user4 
+ERROR disk quota exceeded for user5 
+ERROR disk quota exceeded for user6 
+ERROR disk quota exceeded for user7 
+===== #10 (redo after fixing app.log) ===== 
+11
+===== #11 ===== 
+Overwrite C:\dojo\backup\app.log? (Yes/No/All): Overwrite C:\dojo\backup\app.log? (Yes/No/All): Overwrite C:\dojo\backup\app.log? (Yes/No/All):         1 file(s) copied.
+ Volume in drive C has no label.
+ Volume Serial Number is A4FF-0C50
+
+ Directory of C:\dojo\logs
+
+29.11.2026  19:01             1ÿ071 app.log
+               1 File(s)          1ÿ071 bytes
+
+ Directory of C:\dojo\backup
+
+29.11.2026  19:01             1ÿ071 app.log
+               1 File(s)          1ÿ071 bytes
+               0 Dir(s)  35ÿ417ÿ997ÿ312 bytes free
+===== #12 ===== 
+ Volume in drive C has no label.
+ Volume Serial Number is A4FF-0C50
+
+ Directory of C:\
+
+File Not Found
+File Not Found
+===== #13 ===== 
+gateway OK 
+===== #14 ===== 
+1:INFO user1 login ok 
+10:INFO user10 login ok 
+11:INFO user11 login ok 
+12:INFO user12 login ok 
+13:INFO user13 login ok 
+14:INFO user14 login ok 
+15:INFO user15 login ok 
+16:INFO user16 login ok 
+17:INFO user17 login ok 
+18:INFO user18 login ok 
+19:INFO user19 login ok 
+31:ERROR disk quota exceeded for user1 
+38:WARN slow response for user1 
+===== #15 ===== 
+95 aidos
+88 dana
+79 timur
+72 zarina
+61 bekzat
+===== #16 ===== 
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+Registry                       124 Services                   0     60ÿ656 K
+dwm.exe                       1148 Console                    1    200ÿ992 K
+MsMpEng.exe                   3532 Services                   0    208ÿ680 K
+explorer.exe                  5688 Console                    1    456ÿ364 K
+svchost.exe                   6088 Console                    1     63ÿ152 K
+SearchHost.exe                6248 Console                    1    138ÿ236 K
+StartMenuExperienceHost.e     6256 Console                    1    167ÿ012 K
+RuntimeBroker.exe             6444 Console                    1     57ÿ840 K
+msedgewebview2.exe            5064 Console                    1    129ÿ748 K
+msedgewebview2.exe            7760 Console                    1     55ÿ232 K
+msedgewebview2.exe            7948 Console                    1    140ÿ432 K
+TextInputHost.exe             8440 Console                    1    427ÿ040 K
+OneDrive.exe                  9628 Console                    1     90ÿ464 K
+msedge.exe                   10008 Console                    1    128ÿ288 K
+powershell.exe               10464 Console                    1     83ÿ148 K
+ShellExperienceHost.exe      10488 Console                    1     82ÿ096 K
+AppActions.exe                 836 Console                    1     52ÿ480 K
+===== #17 ===== 
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1028
+  TCP    [::]:135               [::]:0                 LISTENING       1028
+ERROR: The search filter cannot be recognized.
+===== #18 ===== 
+
+Pinging dojo.test [127.0.0.1] with 32 bytes of data:
+Reply from 127.0.0.1: bytes=32 time<1ms TTL=128
+
+Ping statistics for 127.0.0.1:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+Ping request could not find host dojo.test. Please check the name and try again.
+===== #19 ===== 
+C:\dojo\errors.txt 16 
+C:\dojo\notes.txt 27 
+C:\dojo\procs.txt 11780 
+C:\dojo\scores.txt 51 
+C:\dojo\backup\app.log 1071 
+C:\dojo\logs\app.log 1071 
+===== #20 ===== 
+run 1 exit code 1 
+run 2 exit code 1 
+run 3 exit code 2 
+run 4 exit code 0 
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : , 29  2026ÿ. 19:25:46
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /TEE /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	  New Dir          1	C:\dojo\logs\
+	    New File  		    1071	app.log100%  
+	  New Dir          0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         2         0         0         0         0
+   Files :         1         1         0         0         0         0
+   Bytes :     1.0 k     1.0 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :             535ÿ500 Bytes/sec.
+   Speed :              30,642 MegaBytes/min.
+   Ended : , 29  2026ÿ. 19:25:46
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : , 29  2026ÿ. 19:26:17
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /TEE /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   2	C:\dojo\logs\
+	    New File  		       7	extra.txt100%  
+	                   0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         2         1         1         0         0         0
+   Bytes :     1.0 k         7     1.0 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :               2ÿ333 Bytes/sec.
+   Speed :               0,134 MegaBytes/min.
+   Ended : , 29  2026ÿ. 19:26:17
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : , 29  2026ÿ. 19:26:42
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /TEE /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   1	C:\dojo\logs\
+	  *EXTRA File 		       7	extra.txt
+	                   0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         1         0         1         0         0         1
+   Bytes :     1.0 k         0     1.0 k         0         0         7
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : , 29  2026ÿ. 19:26:42
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : , 29  2026ÿ. 19:26:59
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /TEE /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   1	C:\dojo\logs\
+	                   0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         1         0         1         0         0         0
+   Bytes :     1.0 k         0     1.0 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : , 29  2026ÿ. 19:26:59
+
+===== #17 (redo: process name) ===== 
+
+Image Name                     PID Services                                    
+========================= ======== ============================================
+svchost.exe                   1028 RpcEptMapper, RpcSs                         
+===== #06 (redo: gateway and DNS) ===== 
+   IPv4 Address. . . . . . . . . . . : 192.168.174.139(Preferred) 
+   Default Gateway . . . . . . . . . : 192.168.174.2
+   DNS Servers . . . . . . . . . . . : 192.168.174.2
+===== #02 (redo: hostname too) ===== 
+DESKTOP-S6BO41N
+desktop-s6bo41n\kadik

@@ -20,9 +20,9 @@
 | 3 | Teardown | [labs/lab03-teardown](labs/lab03-teardown) | Done |
 | 4 | Partition, mirror, fail, recover | [labs/lab04-storage](labs/lab04-storage) | Done |
 | 5 | Encoding forensics | [labs/lab05-encoding](labs/lab05-encoding) | Done |
-| 6 | Live processes and memory pressure | [labs/lab06-processes](labs/lab06-processes) | |
-| 7 | CLI dojo | [labs/lab07-cli-dojo](labs/lab07-cli-dojo) | |
-| 8 | Bandit and your first bash script | [labs/lab08-bandit](labs/lab08-bandit) | |
+| 6 | Live processes and memory pressure | [labs/lab06-processes](labs/lab06-processes) | Done |
+| 7 | CLI dojo | [labs/lab07-cli-dojo](labs/lab07-cli-dojo) | Done |
+| 8 | Bandit and your first bash script | [labs/lab08-bandit](labs/lab08-bandit) | Done |
 | 9 | Help-system scavenger hunt | [labs/lab09-powershell-help](labs/lab09-powershell-help) | |
 | 10 | The fleet report | [labs/lab10-pipeline](labs/lab10-pipeline) | |
 | 11 | One tool, two shells | [labs/lab11-two-shells](labs/lab11-two-shells) | |
@@ -40,7 +40,7 @@
 
 ## Tool of the Week
 
-Week __ — `____` : [tools/____.md](tools/)
+Week 10 — `Process Explorer` : [tools/____.md](tools/)
 
 ## Use of AI assistants
 
@@ -53,5 +53,6 @@ Week __ — `____` : [tools/____.md](tools/)
 | tickets/ticket2-office-spec | Claude AI | Ticket 2 — price research at Kazakh vendors, budget calculation, drafts of README, builds.md and budget.csv; screenshots, PCPartPicker lists and the peer check done by me |
 | labs/lab06-processes | Claude AI | Lab 6 — step-by-step guidance, choosing a process present on both guests, README drafted from my own screenshots and outputs |
 | labs\lab07-cli-dojo | Claude AI | Lab 7 — commands for the challenges, troubleshooting, README drafted from my own output file |
+| labs\lab08-bandit | Claude AI | Lab 8 — explanations and commands for Bandit levels, bash.sh structure, troubleshooting, README drafted from my own runs and evidence |
 > Declaring this costs nothing. Not declaring it, when it comes up at the
 > defence, costs the assignment.

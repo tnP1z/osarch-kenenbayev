@@ -6,7 +6,7 @@
 
 **Host machine: ASUS Zephyrus G14 GA403WR**
 
-**Hypervisor: Olzhas Sabitov**
+**Hypervisor: VMware Workstation Pro**
 
 **Guest operating systems: Windows 11 25H2**
 

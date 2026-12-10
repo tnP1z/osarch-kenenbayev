@@ -1,0 +1,3171 @@
+**********************
+Начало расшифровки PowerShell
+Время начала: 20261210113712
+Имя пользователя: AZG14\kadik
+Пользователь, от имени которого выполняется запуск: AZG14\kadik
+Имя конфигурации: 
+Компьютер: AZG14 (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe
+Идентификатор процесса: 11032
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Расшифровка начата, выходной файл — C:\Users\kadik\Desktop\lab09-transcript.txt
+PS C:\Windows\System32> "===== Q1 ====="
+===== Q1 =====
+PS C:\Windows\System32> Get-Command *service*
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Function        Get-NetFirewallServiceFilter                       2.0.0.0    NetSecurity
+Function        Set-NetFirewallServiceFilter                       2.0.0.0    NetSecurity
+Cmdlet          Get-Service                                        7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          New-Service                                        7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          New-WebServiceProxy                                3.1.0.0    Microsoft.PowerShell.Management
+Cmdlet          Remove-Service                                     7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Restart-Service                                    7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Resume-Service                                     7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Set-Service                                        7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Start-Service                                      7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Stop-Service                                       7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Suspend-Service                                    7.0.0.0    Microsoft.PowerShell.Management
+Application     amdpmfservice.exe                                  26.10.11.0 C:\Windows\system32\amdpmfservice.exe
+Application     amdpmfserviceuser.exe                              26.10.11.0 C:\Windows\system32\amdpmfserviceuser.exe
+Application     MptfGenericService.exe                             10.0.2610… C:\Windows\system32\MptfGenericService.e…
+Application     PlutonQcService.exe                                10.0.2610… C:\Windows\system32\PlutonQcService.exe
+Application     SecurityHealthService.exe                          10.0.2610… C:\Windows\system32\SecurityHealthServic…
+Application     SensorDataService.exe                              10.0.2610… C:\Windows\system32\SensorDataService.exe
+Application     services.exe                                       10.0.2610… C:\Windows\system32\services.exe
+Application     services.msc                                       0.0.0.0    C:\Windows\system32\services.msc
+Application     TieringEngineService.exe                           10.0.2610… C:\Windows\system32\TieringEngineService…
+Application     Windows.WARP.JITService.exe                        10.0.2610… C:\Windows\system32\Windows.WARP.JITServ…
+
+PS C:\Windows\System32> Get-Help Stop-Service -Examples
+
+Имя
+    Stop-Service
+
+Краткий обзор
+    Stops one or more running services.
+
+
+    --------- Example 1: Stop a service on the local computer ---------
+
+    ```powershell
+    Stop-Service -Name "sysmonlog"
+    ```
+    
+    This command stops the Performance Logs and Alerts (SysmonLog) service on the local computer.
+
+     --------- Example 2: Stop a service by using the display name ---------
+
+    ```powershell
+    Get-Service -DisplayName "telnet" | Stop-Service
+    ```
+    
+    This command stops the Telnet service on the local computer. The command uses `Get-Service` to get
+    an object that represents the Telnet service. The pipeline operator (`|`) pipes the object to
+    `Stop-Service`, which stops the service.
+
+     --------- Example 3: Stop a service that has dependent services ---------
+
+    ```powershell
+    Get-Service -Name "iisadmin" | Format-List -Property Name, DependentServices
+    Stop-Service -Name "iisadmin" -Force -Confirm
+    ```
+    
+    This example stops the IISAdmin service on the local computer. Because stopping this service also
+    stops the services that depend on the IISAdmin service, it is best to precede `Stop-Service` with a
+    command that lists the services that depend on the IISAdmin service.
+    
+    The first command lists the services that depend on IISAdmin. It uses `Get-Service` to get an object
+    that represents the IISAdmin service. The pipeline operator (`|`) passes the result to the
+    `Format-List` cmdlet. The command uses the **Property** parameter of `Format-List` to list only the
+    **Name** and **DependentServices** properties of the service.
+    
+    The second command stops the IISAdmin service. The **Force** parameter is required to stop a service
+    that has dependent services. The command uses the **Confirm** parameter to request confirmation from
+    the user before it stops each service.
+
+
+
+PS C:\Windows\System32> Get-Help Stop-Service -Parameter Force
+
+-Force [<System.Management.Automation.SwitchParameter>]
+    Forces the cmdlet to stop a service even if that service has dependent services.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> "===== Q2 ====="
+===== Q2 =====
+PS C:\Windows\System32> Get-Help Get-Command
+
+Имя
+    Get-Command
+
+Краткий обзор
+    Gets all commands.
+
+
+СИНТАКСИС
+    Get-Command [-All <System.Management.Automation.SwitchParameter>] [[-ArgumentList] <System.Object[]>] [-FullyQualif
+    iedModule <Microsoft.PowerShell.Commands.ModuleSpecification[]>] [-ListImported <System.Management.Automation.Switc
+    hParameter>] [-Module <System.String[]>] [-Noun <System.String[]>] [-ParameterName <System.String[]>] [-ParameterTy
+    pe <System.Management.Automation.PSTypeName[]>] [-ShowCommandInfo <System.Management.Automation.SwitchParameter>] [
+    -Syntax <System.Management.Automation.SwitchParameter>] [-TotalCount <System.Int32>] [-Verb <System.String[]>] [<Co
+    mmonParameters>]
+
+    Get-Command [-All <System.Management.Automation.SwitchParameter>] [[-ArgumentList] <System.Object[]>] [-CommandType
+     <System.Management.Automation.CommandTypes>] [-FullyQualifiedModule <Microsoft.PowerShell.Commands.ModuleSpecifica
+    tion[]>] [-FuzzyMinimumDistance <UInt32>] [-ListImported <System.Management.Automation.SwitchParameter>] [-Module <
+    System.String[]>] [[-Name] <System.String[]>] [-ParameterName <System.String[]>] [-ParameterType <System.Management
+    .Automation.PSTypeName[]>] [-ShowCommandInfo <System.Management.Automation.SwitchParameter>] [-Syntax <System.Manag
+    ement.Automation.SwitchParameter>] [-TotalCount <System.Int32>] [-UseAbbreviationExpansion <System.Management.Autom
+    ation.SwitchParameter>] [-UseFuzzyMatching <System.Management.Automation.SwitchParameter>] [<CommonParameters>]
+
+
+ОПИСАНИЕ
+    The `Get-Command` cmdlet gets all commands that are installed on the computer, including cmdlets, aliases, function
+    s, filters, scripts, and applications. `Get-Command` gets the commands from PowerShell modules and commands availab
+    le on your system. To get only commands that have been imported into the current session, use the **ListImported**
+    parameter.
+
+    Without parameters, `Get-Command` gets all the cmdlets, functions, and aliases installed on the computer. `Get-Comm
+    and *` gets all types of commands, including all the non-PowerShell files in the PATH environment variable (`$Env:P
+    ATH`), which it lists in the Application command type.
+
+    `Get-Command` that uses the exact name of the command, without wildcard characters, automatically imports the modul
+    e that contains the command so that you can use the command immediately. To enable, disable, and configure automati
+    c importing of modules, use the `$PSModuleAutoLoadingPreference` preference variable. For more information, see [ab
+    out_Preference_Variables](About/about_Preference_Variables.md).
+
+    `Get-Command` gets its data directly from the command code, unlike `Get-Help`, which gets its information from help
+     topics.
+
+    Starting in Windows PowerShell 5.0, results of the `Get-Command` cmdlet display a **Version** column by default. A
+    new **Version** property has been added to the **CommandInfo** class.
+
+
+СВЯЗАННЫЕ ССЫЛКИ
+    Online Version https://learn.microsoft.com/powershell/module/microsoft.powershell.core/get-command?view=powershell-
+    7.5&WT.mc_id=ps-gethelp
+    Export-PSSession ../Microsoft.PowerShell.Utility/Export-PSSession.md
+    Get-Help Get-Help.md
+    Get-Member ../Microsoft.PowerShell.Utility/Get-Member.md
+    Get-PSDrive ../Microsoft.PowerShell.Management/Get-PSDrive.md
+    Import-PSSession ../Microsoft.PowerShell.Utility/Import-PSSession.md
+    about_Command_Precedence About/about_Command_Precedence.md
+
+ПРИМЕЧАНИЯ
+    Чтобы просмотреть примеры, введите: "Get-Help Get-Command -Examples"
+    Чтобы получить дополнительные сведения, введите: "Get-Help Get-Command -Detailed"
+    Чтобы просмотреть технические сведения, введите: "Get-Help Get-Command -Full"
+    Чтобы получить справку в Интернете, введите: "Get-Help Get-Command -Online"
+
+PS C:\Windows\System32> Get-Help Get-Command -Parameter Noun
+
+-Noun [<System.String[]>]
+    Specifies an array of command nouns. This cmdlet gets commands, which include cmdlets, functions,
+    and aliases, that have names that include the specified noun. Enter one or more nouns or noun
+    patterns. Wildcard characters are permitted.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  true
+
+
+
+PS C:\Windows\System32> Get-Command -Noun Process
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Cmdlet          Debug-Process                                      7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Get-Process                                        7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Start-Process                                      7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Stop-Process                                       7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Wait-Process                                       7.0.0.0    Microsoft.PowerShell.Management
+
+PS C:\Windows\System32> "===== Q3 ====="
+===== Q3 =====
+PS C:\Windows\System32> Get-Help Get-ChildItem
+
+Имя
+    Get-ChildItem
+
+Краткий обзор
+    Gets the items and child items in one or more specified locations.
+
+
+СИНТАКСИС
+    Get-ChildItem [-Attributes <System.Management.Automation.FlagsExpression`1[System.IO.FileAttributes]>] [-CodeSignin
+    gCert <System.Management.Automation.SwitchParameter>] [-Depth <System.UInt32>] [-Directory <System.Management.Autom
+    ation.SwitchParameter>] [-DnsName <Microsoft.PowerShell.Commands.DnsNameRepresentation>] [-DocumentEncryptionCert <
+    System.Management.Automation.SwitchParameter>] [-Eku <System.String>] [-Exclude <System.String[]>] [-ExpiringInDays
+     <System.Int32>] [-File <System.Management.Automation.SwitchParameter>] [[-Filter] <System.String>] [-FollowSymlink
+     <System.Management.Automation.SwitchParameter>] [-Force <System.Management.Automation.SwitchParameter>] [-Hidden <
+    System.Management.Automation.SwitchParameter>] [-Include <System.String[]>] [-Name <System.Management.Automation.Sw
+    itchParameter>] [[-Path] <System.String[]>] [-ReadOnly <System.Management.Automation.SwitchParameter>] [-Recurse <S
+    ystem.Management.Automation.SwitchParameter>] [-SSLServerAuthentication <System.Management.Automation.SwitchParamet
+    er>] [-System <System.Management.Automation.SwitchParameter>] [<CommonParameters>]
+
+    Get-ChildItem [-Attributes <System.Management.Automation.FlagsExpression`1[System.IO.FileAttributes]>] [-CodeSignin
+    gCert <System.Management.Automation.SwitchParameter>] [-Depth <System.UInt32>] [-Directory <System.Management.Autom
+    ation.SwitchParameter>] [-DnsName <Microsoft.PowerShell.Commands.DnsNameRepresentation>] [-DocumentEncryptionCert <
+    System.Management.Automation.SwitchParameter>] [-Eku <System.String>] [-Exclude <System.String[]>] [-ExpiringInDays
+     <System.Int32>] [-File <System.Management.Automation.SwitchParameter>] [[-Filter] <System.String>] [-FollowSymlink
+     <System.Management.Automation.SwitchParameter>] [-Force <System.Management.Automation.SwitchParameter>] [-Hidden <
+    System.Management.Automation.SwitchParameter>] [-Include <System.String[]>] -LiteralPath <System.String[]> [-Name <
+    System.Management.Automation.SwitchParameter>] [-ReadOnly <System.Management.Automation.SwitchParameter>] [-Recurse
+     <System.Management.Automation.SwitchParameter>] [-SSLServerAuthentication <System.Management.Automation.SwitchPara
+    meter>] [-System <System.Management.Automation.SwitchParameter>] [<CommonParameters>]
+
+
+ОПИСАНИЕ
+    The `Get-ChildItem` cmdlet gets the items in one or more specified locations. If the item is a container, it gets t
+    he items inside the container, known as child items. You can use the **Recurse** parameter to get items in all chil
+    d containers and use the **Depth** parameter to limit the number of levels to recurse.
+
+    The `Get-ChildItem` cmdlet is designed to work with the items exposed by any provider. For example, items can be a
+    file system file or directory, registry hive, or a certificate store. To list the providers available in your sessi
+    on, use the `Get-PSProvider` command. Some parameters are only available for a specific provider. For more informat
+    ion, see [about_Providers](../Microsoft.PowerShell.Core/About/about_Providers.md).
+
+
+СВЯЗАННЫЕ ССЫЛКИ
+    Online Version https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem?view=pow
+    ershell-7.5&WT.mc_id=ps-gethelp
+    about_Certificate_Provider ../Microsoft.PowerShell.Security/About/about_Certificate_Provider.md
+    about_Providers ../Microsoft.PowerShell.Core/About/about_Providers.md
+    about_Quoting_Rules ../Microsoft.PowerShell.Core/About/about_Quoting_Rules.md
+    about_Registry_Provider ../Microsoft.PowerShell.Core/About/about_Registry_Provider.md
+    ForEach-Object ../Microsoft.PowerShell.Core/ForEach-Object.md
+    Get-Alias ../Microsoft.PowerShell.Utility/Get-Alias.md
+    Get-Item Get-Item.md
+    Get-Location Get-Location.md
+    Get-Process Get-Process.md
+    Get-PSProvider Get-PSProvider.md
+    Split-Path Split-Path.md
+
+ПРИМЕЧАНИЯ
+    Чтобы просмотреть примеры, введите: "Get-Help Get-ChildItem -Examples"
+    Чтобы получить дополнительные сведения, введите: "Get-Help Get-ChildItem -Detailed"
+    Чтобы просмотреть технические сведения, введите: "Get-Help Get-ChildItem -Full"
+    Чтобы получить справку в Интернете, введите: "Get-Help Get-ChildItem -Online"
+
+PS C:\Windows\System32> Get-Help Get-ChildItem -Parameter Recurse
+
+-Recurse [<System.Management.Automation.SwitchParameter>]
+    Gets the items in the specified locations and in all child items of the locations.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Get-Help Get-ChildItem -Parameter Depth
+
+-Depth [<System.UInt32>]
+    This parameter was added in PowerShell 5.0 and enables you to control the depth of recursion. By
+    default, `Get-ChildItem` displays the contents of the parent directory. The **Depth** parameter
+    determines the number of subdirectory levels that are included in the recursion and displays the
+    contents.
+
+    For example, `-Depth 2` includes the **Path** parameter's directory, first level of subdirectories,
+    and second level of subdirectories. By default directory names and filenames are included in the
+    output.
+
+    > [!NOTE]
+    > On a Windows computer from PowerShell or **cmd.exe**, you can display a graphical view of a
+    > directory structure with the **tree.com** command.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> "===== Q4 ====="
+===== Q4 =====
+PS C:\Windows\System32> Get-Help Get-ChildItem -Parameter Hidden
+
+-Hidden [<System.Management.Automation.SwitchParameter>]
+    > [!NOTE]
+    > This parameter is only available in the
+    > [FileSystem](../Microsoft.PowerShell.Core/About/about_FileSystem_Provider.md) provider.
+
+    To get only hidden items, use the **Hidden** parameter or the **Attributes** parameter with the
+    **Hidden** property. By default, `Get-ChildItem` doesn't display hidden items. Use the **Force**
+    parameter to get hidden items.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Get-ChildItem C:\Users\$env:USERNAME -Hidden
+
+    Каталог: C:\Users\kadik
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d--h-          08.10.2026    11:21                .git
+l--hs          09.11.2025     9:45                главное меню -> C:\Users\kadik\AppData\Roaming\Microsoft\Windows\Star
+                                                  t Menu
+l--hs          09.11.2025     9:45                Мои документы -> C:\Users\kadik\Documents
+l--hs          09.11.2025     9:45                Шаблоны -> C:\Users\kadik\AppData\Roaming\Microsoft\Windows\Templates
+d--h-          09.11.2025     9:45                AppData
+l--hs          09.11.2025     9:45                Application Data -> C:\Users\kadik\AppData\Roaming
+l--hs          09.11.2025     9:45                Cookies -> C:\Users\kadik\AppData\Local\Microsoft\Windows\INetCookies
+l--hs          09.11.2025     9:45                Local Settings -> C:\Users\kadik\AppData\Local
+l--hs          09.11.2025     9:45                NetHood -> C:\Users\kadik\AppData\Roaming\Microsoft\Windows\Network S
+                                                  hortcuts
+l--hs          09.11.2025     9:45                PrintHood -> C:\Users\kadik\AppData\Roaming\Microsoft\Windows\Printer
+                                                   Shortcuts
+l--hs          09.11.2025     9:45                Recent -> C:\Users\kadik\AppData\Roaming\Microsoft\Windows\Recent
+l--hs          09.11.2025     9:45                SendTo -> C:\Users\kadik\AppData\Roaming\Microsoft\Windows\SendTo
+-a-h-          10.12.2026     2:30       14942208 NTUSER.DAT
+-a-hs          09.11.2025     9:45        1966080 ntuser.dat.LOG1
+-a-hs          09.11.2025     9:45        4333568 ntuser.dat.LOG2
+-a-hs          13.10.2026    22:56          73728 NTUSER.DAT{b3436a66-3a78-11f0-b18d-849e560b3002}.TM.blf
+-a-hs          10.12.2026     2:30           4096 NTUSER.DAT{b3436a66-3a78-11f0-b18d-849e560b3002}.TM.blf.cnpf
+-a-hs          13.10.2026    22:56         561152 NTUSER.DAT{b3436a66-3a78-11f0-b18d-849e560b3002}.TMContainer000000000
+                                                  00000000001.regtrans-ms
+-a-hs          10.12.2026     2:30           4096 NTUSER.DAT{b3436a66-3a78-11f0-b18d-849e560b3002}.TMContainer000000000
+                                                  00000000001.regtrans-ms.cnpf
+-a-hs          13.10.2026    22:56         561152 NTUSER.DAT{b3436a66-3a78-11f0-b18d-849e560b3002}.TMContainer000000000
+                                                  00000000002.regtrans-ms
+-a-hs          10.12.2026     2:30           4096 NTUSER.DAT{b3436a66-3a78-11f0-b18d-849e560b3002}.TMContainer000000000
+                                                  00000000002.regtrans-ms.cnpf
+---hs          09.11.2025     9:45             20 ntuser.ini
+
+PS C:\Windows\System32> "===== Q5 ====="
+===== Q5 =====
+PS C:\Windows\System32> Get-Alias ?
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Alias           ? -> Where-Object
+Alias           % -> ForEach-Object
+Alias           h -> Get-History
+Alias           r -> Invoke-History
+
+PS C:\Windows\System32> Get-Help Get-Alias -Parameter Name
+
+-Name [<System.String[]>]
+    Specifies the aliases that this cmdlet gets. Wildcards are permitted. By default, `Get-Alias`
+    retrieves all aliases defined for the current session. The parameter name **Name** is optional. You
+    can also pipe alias names to `Get-Alias`.
+
+    Обязательно?                    false
+    Позиция?                    0
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  true
+
+
+
+PS C:\Windows\System32> Get-Alias | Where-Object Name -eq '?'
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Alias           ? -> Where-Object
+
+PS C:\Windows\System32> Get-Alias %
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Alias           % -> ForEach-Object
+
+PS C:\Windows\System32> Get-Alias sort
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Alias           sort -> Sort-Object
+
+PS C:\Windows\System32> "===== Q6 ====="
+===== Q6 =====
+PS C:\Windows\System32> Get-Command *content*
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Cmdlet          Add-Content                                        7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Clear-Content                                      7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Get-Content                                        7.0.0.0    Microsoft.PowerShell.Management
+Cmdlet          Get-OsConfigurationDocumentContent                 1.2.0.0    OsConfiguration
+Cmdlet          Get-WindowsImageContent                            3.0        Dism
+Cmdlet          Set-Content                                        7.0.0.0    Microsoft.PowerShell.Management
+Application     LockScreenContentServer.exe                        10.0.2610… C:\Windows\system32\LockScreenContentSer…
+
+PS C:\Windows\System32> Get-Help Get-Content -Parameter Tail
+
+-Tail [<System.Int32>]
+    Specifies the number of lines from the end of a file or other item. You can use the **Tail**
+    parameter name or its alias, **Last**. A value of `0` returns no lines. Negative values cause an
+    error.
+
+    This parameter was introduced in PowerShell 3.0.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Get-Content C:\dojo\logs\app.log -Tail 10
+Get-Content: не удается найти путь "C:\dojo\logs\app.log", поскольку он не существует.
+Get-Content: не удается найти путь "C:\dojo\logs\app.log", поскольку он не существует.
+PS C:\Windows\System32> "===== Q7 ====="
+===== Q7 =====
+PS C:\Windows\System32> Get-Help about_*operator*
+
+Name                              Category  Module                    Synopsis
+----                              --------  ------                    --------
+about_Arithmetic_Operators        HelpFile
+about_Assignment_Operators        HelpFile
+about_Comparison_Operators        HelpFile
+about_Logical_Operators           HelpFile
+about_Operators                   HelpFile
+about_Operator_Precedence         HelpFile
+about_Pipeline_Chain_Operators    HelpFile
+about_Type_Operators              HelpFile
+
+PS C:\Windows\System32> Get-Help about_Comparison_Operators | Select-String 'ceq' -Context 0,2
+
+>
+
+ABOUT_COMPARISON_OPERATORS
+
+
+Short description
+
+The comparison operators in PowerShell can either compare two values or
+filter elements of a collection against an input value.
+
+
+Long description
+
+Comparison operators let you compare values or finding values that match
+specified patterns. PowerShell includes the following comparison operators:
+
+EQUALITY
+
+-   -eq, -ieq, -ceq - equals
+-   -ne, -ine, -cne - not equals
+-   -gt, -igt, -cgt - greater than
+-   -ge, -ige, -cge - greater than or equal
+-   -lt, -ilt, -clt - less than
+-   -le, -ile, -cle - less than or equal
+
+MATCHING
+
+-   -like, -ilike, -clike - string matches wildcard pattern
+-   -notlike, -inotlike, -cnotlike - string doesn't match wildcard pattern
+-   -match, -imatch, -cmatch - string matches regex pattern
+-   -notmatch, -inotmatch, -cnotmatch - string doesn't match regex pattern
+
+REPLACEMENT
+
+-   -replace, -ireplace, -creplace - finds and replaces strings matching a
+    regex pattern
+
+CONTAINMENT
+
+-   -contains, -icontains, -ccontains - collection contains a value
+-   -notcontains, -inotcontains, -cnotcontains - collection doesn't contain
+    a value
+-   -in, -iin, -cin - value is in a collection
+-   -notin, -inotin, -cnotin - value isn't in a collection
+
+TYPE
+
+-   -is - both objects are the same type
+-   -isnot - the objects aren't the same type
+
+
+Common features
+
+String comparisons are case-insensitive unless you use the explicit
+case-sensitive operator. To make a comparison operator case-sensitive, add
+a c after the -. For example, -ceq is the case-sensitive version of -eq. To
+make the case-insensitivity explicit, add an i after -. For example, -ieq
+is the explicitly case-insensitive version of -eq.
+
+String comparisons use the InvariantCulture for both case-sensitive and
+case-insensitive comparisons. The comparisons are between unicode code
+points and don't use culture-specific collation ordering. The results are
+the same regardless of the current culture.
+
+When the left-hand value in the comparison expression is a scalar value,
+the operator returns a BOOLEAN value. When the left-hand value in the
+expression is a collection, the operator returns the elements of the
+collection that match the right-hand value of the expression. Right-hand
+values are always treated as singleton instances, even when they're
+collections. The comparison operators can't effectively compare collections
+to collections.
+
+If there are no matches in the collection, comparison operators return an
+empty array. For example:
+
+    $a = (1, 2) -eq 3
+    $a.GetType().Name
+    $a.Count
+
+    Object[]
+    0
+
+There are a few exceptions:
+
+-   The containment and type operators always return a BOOLEAN value
+-   The -replace operator returns the replacement result
+-   The -match and -notmatch operators also populate the $Matches automatic
+    variable unless the left-hand side of the expression is a collection.
+
+
+Equality operators
+
+-eq and -ne
+
+When the left-hand side is scalar, -eq returns TRUE if the right-hand side
+is equivalent, otherwise, -eq returns FALSE. -ne does the opposite; it
+returns FALSE when both sides are equivalent; otherwise, -ne returns TRUE.
+
+Example:
+
+    2 -eq 2                 # Output: True
+    2 -eq 3                 # Output: False
+    'abc' -eq 'abc'         # Output: True
+    'abc' -eq 'abc', 'def'  # Output: False
+    'abc' -ne 'def'         # Output: True
+    'abc' -ne 'abc'         # Output: False
+    'abc' -ne 'abc', 'def'  # Output: True
+
+When the left-hand side is a collection, -eq returns those members that
+match the right-hand side, while -ne filters them out.
+
+Example:
+
+    1,2,3 -eq 2             # Output: 2
+    'abc', 'def' -eq 'abc'  # Output: abc
+    'abc', 'def' -ne 'abc'  # Output: def
+
+These operators process all elements of the collection. Example:
+
+    'zzz', 'def', 'zzz' -eq 'zzz'
+
+    zzz
+    zzz
+
+The equality operator can compare objects of different types. It's
+important to understand that the value on the right-hand side of the
+comparison can be converted to the type of the left-hand side value for
+comparison.
+
+For example, the string '1.0' is converted to an integer to be compared to
+the value 1. This example returns True.
+
+    PS> 1 -eq '1.0'
+    True
+
+In this example, the value 1 is converted to a string to be compared to
+string '1.0'. This example returns False.
+
+    PS> '1.0' -eq 1
+    False
+
+The equality operators accept any two objects, not just a scalar or
+collection. But the comparison result isn't guaranteed to be meaningful for
+the end-user. The following example demonstrates the issue.
+
+    class MyFileInfoSet {
+        [string]$File
+        [int64]$Size
+    }
+    $a = [MyFileInfoSet]@{File = 'C:\Windows\explorer.exe'; Size = 4651032}
+    $b = [MyFileInfoSet]@{File = 'C:\Windows\explorer.exe'; Size = 4651032}
+    $a -eq $b
+
+    False
+
+In this example, we created two objects with identical properties. Yet, the
+equality test result is FALSE because they're different objects. To create
+comparable classes, you need to implement System.IEquatable<T> in your
+class. The following example demonstrates the partial implementation of a
+MYFILEINFOSET class that implements System.IEquatable<T> and has two
+properties, FILE and SIZE. The Equals() method returns TRUE if the File and
+Size properties of two MYFILEINFOSET objects are the same.
+
+    class MyFileInfoSet : System.IEquatable[Object] {
+        [string]$File
+        [int64]$Size
+
+        [bool] Equals([Object] $obj) {
+            return ($this.File -eq $obj.File) -and ($this.Size -eq $obj.Size)
+        }
+    }
+    $a = [MyFileInfoSet]@{File = 'C:\Windows\explorer.exe'; Size = 4651032}
+    $b = [MyFileInfoSet]@{File = 'C:\Windows\explorer.exe'; Size = 4651032}
+    $a -eq $b
+
+    True
+
+A prominent example of comparing arbitrary objects is to find out if
+they're null. But if you need to determine whether a variable is $null, you
+must put $null on the left-hand side of the equality operator. Putting it
+on the right-hand side doesn't do what you expect.
+
+For example, let $a be an array containing null elements:
+
+    $a = 1, 2, $null, 4, $null, 6
+
+The following tests that $a isn't null.
+
+    $null -ne $a
+
+    True
+
+The following, however, filers out all null elements from $a:
+
+    $a -ne $null # Output: 1, 2, 4, 6
+
+    1
+    2
+    4
+    6
+
+-gt, -ge, -lt, and -le
+
+-gt, -ge, -lt, and -le behave very similarly. When both sides are scalar
+they return TRUE or FALSE depending on how the two sides compare:
+
+  Operator   Returns True when...
+  ---------- ----------------------------------------
+  -gt        The left-hand side is greater
+  -ge        The left-hand side is greater or equal
+  -lt        The left-hand side is smaller
+  -le        The left-hand side is smaller or equal
+
+In the following examples, all statements return TRUE.
+
+    8 -gt 6  # Output: True
+    8 -ge 8  # Output: True
+    6 -lt 8  # Output: True
+    8 -le 8  # Output: True
+
+  [!NOTE] In most programming languages the greater-than operator is >. In
+  PowerShell, this character is used for redirection. For details, see
+  about_Redirection.
+
+When the left-hand side is a collection, these operators compare each
+member of the collection with the right-hand side. Depending on their
+logic, they either keep or discard the member.
+
+Example:
+
+    $a=5, 6, 7, 8, 9
+
+    Write-Output 'Test collection:'
+    $a
+
+    Write-Output "`nMembers greater than 7"
+    $a -gt 7
+
+    Write-Output "`nMembers greater than or equal to 7"
+    $a -ge 7
+
+    Write-Output "`nMembers smaller than 7"
+    $a -lt 7
+
+    Write-Output "`nMembers smaller than or equal to 7"
+    $a -le 7
+
+    Test collection:
+    5
+    6
+    7
+    8
+    9
+
+    Members greater than 7
+    8
+    9
+
+    Members greater than or equal to 7
+    7
+    8
+    9
+
+    Members smaller than 7
+    5
+    6
+
+    Members smaller than or equal to 7
+    5
+    6
+    7
+
+These operators work with any class that implements System.IComparable.
+
+Examples:
+
+    # Date comparison
+    [datetime]'2001-11-12' -lt [datetime]'2020-08-01' # True
+
+    # Sorting order comparison
+    'a' -lt 'z'           # True; 'a' comes before 'z'
+    'macOS' -ilt 'MacOS'  # False
+    'MacOS' -ilt 'macOS'  # False
+    'macOS' -clt 'MacOS'  # True; 'm' comes before 'M'
+
+The following example demonstrates that there is no symbol on an American
+QWERTY keyboard that gets sorted after 'a'. It feeds a set containing all
+such symbols to the -gt operator to compare them against 'a'. The output is
+an empty array.
+
+    $a=' ','`','~','!','@','#','$','%','^','&','*','(',')','_','+','-','=',
+       '{','}','[',']',':',';','"','''','\','|','/','?','.','>',',','<'
+    $a -gt 'a'
+    # Output: Nothing
+
+If the two sides of the operators aren't reasonably comparable, these
+operators raise a non-terminating error.
+
+
+Matching operators
+
+The matching operators (-like, -notlike, -match, and -notmatch) find
+elements that match or don't match a specified pattern. The pattern for
+-like and -notlike is a wildcard expression (containing *, ?, and [ ]),
+while -match and -notmatch accept a regular expression (regex).
+
+The syntax is:
+
+    <string[]> -like    <wildcard-expression>
+    <string[]> -notlike <wildcard-expression>
+    <string[]> -match    <regular-expression>
+    <string[]> -notmatch <regular-expression>
+
+When the input of these operators is a scalar value, they return a BOOLEAN
+value.
+
+When the input is a collection of values, each item in the collection is
+converted to a string for comparison. The -match and -notmatch operators
+return any matching and non-matching members respectively. However, the
+-like and -notlike operators return the members as strings. The string
+returned for a member of the collection by -like and -notlike is the string
+the operator used for the comparison and is obtained by casting the member
+to a string.
+
+-like and -notlike
+
+-like and -notlike behave similarly to -eq and -ne, but the right-hand side
+could be a string containing wildcards.
+
+Example:
+
+    'PowerShell' -like    '*shell'           # Output: True
+    'PowerShell' -notlike '*shell'           # Output: False
+    'PowerShell' -like    'Power?hell'       # Output: True
+    'PowerShell' -notlike 'Power?hell'       # Output: False
+    'PowerShell' -like    'Power[p-w]hell'   # Output: True
+    'PowerShell' -notlike 'Power[p-w]hell'   # Output: False
+
+    'PowerShell', 'Server' -like '*shell'    # Output: PowerShell
+    'PowerShell', 'Server' -notlike '*shell' # Output: Server
+
+For best results, the right-hand side of the -like and -notlike operators
+should be a string literal containing the wildcard expression. PowerShell
+passes the wildcard expression to the wildcard expression parser. To match
+one of the wildcard characters (*, ?, or [ ]), you must escape it with a
+backtick (`) character. For example, to match a literal ?, use `? in the
+wildcard expression. If you use an expandable string expression PowerShell
+expands the string before passing it to the wildcard parser, which results
+in unescaped characters being sent as wildcards.
+
+    # Escaped literals in an expandable string
+    PS> "f`?`?"
+    f??
+    # Escaped literals in a literal string
+    PS> 'f`?`?'
+    f`?`?
+    # Comparison containing 2 wildcards
+    PS> 'f??' -like 'f??'
+    True
+    PS> 'for' -like 'f??'
+    True
+    # Comparison containing literal '?' characters
+    PS> 'f??' -like 'f`?`?'
+    True
+    PS> 'for' -like 'f`?`?'
+    False
+
+-match and -notmatch
+
+-match and -notmatch use regular expressions to search for pattern in the
+left-hand side values. Regular expressions can match complex patterns like
+email addresses, UNC paths, or formatted phone numbers. The right-hand side
+string must adhere to the regular expressions rules.
+
+  [!NOTE] Poorly designed or maliciously crafted regular expressions can
+  create denial of service conditions. For more information, see the
+  Regular expression safety section of this article.
+
+Scalar examples:
+
+    # Partial match test, showing how differently -match and -like behave
+    'PowerShell' -match 'shell'        # Output: True
+    'PowerShell' -like  'shell'        # Output: False
+
+    # Regex syntax test
+    'PowerShell' -match    '^Power\w+' # Output: True
+    'bag'        -notmatch 'b[iou]g'   # Output: True
+
+If the input is a collection, the operators return the matching members of
+that collection.
+
+Collection examples:
+
+    'PowerShell', 'Super PowerShell', 'Power's hell' -match '^Power\w+'
+    # Output: PowerShell
+
+    'Rhell', 'Chell', 'Mel', 'Smell', 'Shell' -match 'hell'
+    # Output: Rhell, Chell, Shell
+
+    'Bag', 'Beg', 'Big', 'Bog', 'Bug'  -match 'b[iou]g'
+    #Output: Big, Bog, Bug
+
+    'Bag', 'Beg', 'Big', 'Bog', 'Bug'  -notmatch 'b[iou]g'
+    #Output: Bag, Beg
+
+-match and -notmatch support regex capture groups. Each time they run on
+scalar input, and the -match result is TRUE, or the -notmatch result is
+FALSE, they overwrite the $Matches automatic variable. $Matches is a
+HASHTABLE that always has a key named '0', which stores the entire match.
+If the regular expression contains capture groups, the $Matches contains
+additional keys for each group.
+
+It's important to note that the $Matches hashtable contains only the first
+occurrence of any matching pattern.
+
+Example:
+
+    $string = 'The last logged on user was CONTOSO\jsmith'
+    $string -match 'was (?<domain>.+)\\(?<user>.+)'
+
+    $Matches
+
+    Write-Output "`nDomain name:"
+    $Matches.domain
+
+    Write-Output "`nUser name:"
+    $Matches.user
+
+    True
+
+    Name                           Value
+    ----                           -----
+    domain                         CONTOSO
+    user                           jsmith
+    0                              was CONTOSO\jsmith
+
+    Domain name:
+    CONTOSO
+
+    User name:
+    jsmith
+
+When the -match result is FALSE, or the -notmatch result is TRUE, or when
+the input is a collection, the $Matches automatic variable isn't
+overwritten. Consequently, it will contain the previously set value, or
+$null if the variable hasn't been set. When referencing $Matches after
+invoking one of these operators, consider verifying that the variable was
+set by the current operator invocation using a condition statement.
+
+Example:
+
+    if ('<version>1.0.0</version>' -match '<version>(.*?)</version>') {
+        $Matches
+    }
+
+For details, see about_Regular_Expressions and about_Automatic_Variables.
+
+
+Replacement operator
+
+Like -match, the -replace operator uses regular expressions to find the
+specified pattern. But unlike -match, it replaces the matches with another
+specified value.
+
+  [!NOTE] Poorly designed or maliciously crafted regular expressions can
+  create denial of service conditions. For more information, see the
+  Regular expression safety section of this article.
+
+Replacement with regular expressions
+
+Syntax:
+
+    <input> -replace <regular-expression>, <substitute>
+
+The operator replaces all or part of a value with the specified value using
+regular expressions. You can use the operator for many administrative
+tasks, such as renaming files. For example, the following command changes
+the file name extensions of all .txt files to .log:
+
+    Get-ChildItem *.txt | Rename-Item -NewName { $_.Name -replace '\.txt$','.log' }
+
+By default, the -replace operator is case-insensitive. To make it case
+sensitive, use -creplace. To make it explicitly case-insensitive, use
+-ireplace.
+
+Examples:
+
+    'book' -ireplace 'B', 'C' # Case insensitive
+    'book' -creplace 'B', 'C' # Case-sensitive; hence, nothing to replace
+
+    Cook
+    book
+
+Beginning in PowerShell 7.2, when the left-hand operand in a -replace
+operator statement isn't a string, that operand is converted to a string.
+PowerShell does a culture-insensitive string conversion.
+
+For example, if your culture is set to French (fr), the culture-sensitive
+string conversion of value 1.2 is 1,2.
+
+Prior to PowerShell 7.2:
+
+    PS> [cultureinfo]::CurrentCulture = 'fr'
+    PS> 1.2 -replace ','
+    12
+
+In PowerShell 7.2 and later:
+
+    PS> [cultureinfo]::CurrentCulture = 'fr'
+    PS> 1.2 -replace ','
+    1.2
+
+Regular expressions substitutions
+
+It's also possible to use regular expressions to dynamically replace text
+using capturing groups, and substitutions. Capture groups can be referenced
+in the <substitute> string using the dollar sign ($) character before the
+group identifier.
+
+In the following example, the -replace operator accepts a username in the
+form of DomainName\Username and converts to the Username@DomainName format:
+
+    $SearchExp = '^(?<DomainName>[\w-.]+)\\(?<Username>[\w-.]+)$'
+    $ReplaceExp = '${Username}@${DomainName}'
+
+    'Contoso.local\John.Doe' -replace $SearchExp, $ReplaceExp
+
+    John.Doe@Contoso.local
+
+  [!WARNING] The $ character has syntactic roles in both PowerShell and
+  regular expressions:
+
+  -   In PowerShell, between double quotation marks, it designates
+      variables and acts as a subexpression operator.
+  -   In Regex search strings, it denotes end of the line.
+  -   In Regex substitution strings, it denotes captured groups. Be sure to
+      either put your regular expressions between single quotation marks or
+      insert a backtick (`) character before them.
+
+For example:
+
+    $1 = 'Goodbye'
+
+    'Hello World' -replace '(\w+) \w+', "$1 Universe"
+    # Output: Goodbye Universe
+
+    'Hello World' -replace '(\w+) \w+', '$1 Universe'
+    # Output: Hello Universe
+
+$$ in Regex denotes a literal $. This $$ in the substitution string to
+include a literal $ in the resulting replacement. For example:
+
+    '5.72' -replace '(.+)', '$ $1' # Output: $ 5.72
+    '5.72' -replace '(.+)', '$$$1' # Output: $5.72
+    '5.72' -replace '(.+)', '$$1'  # Output: $1
+
+To learn more, see about_Regular_Expressions and Substitutions in Regular
+Expressions.
+
+Substituting in a collection
+
+When the <input> to the -replace operator is a collection, PowerShell
+applies the replacement to every value in the collection. For example:
+
+    'B1','B2','B3','B4','B5' -replace 'B', 'a'
+    a1
+    a2
+    a3
+    a4
+    a5
+
+Replacement with a scriptblock
+
+In PowerShell 6 and later, the -replace operator also accepts a scriptblock
+that performs the replacement. The scriptblock runs once for every match.
+
+Syntax:
+
+    <String> -replace <regular-expression>, {<Script-block>}
+
+Within the scriptblock, use the $_ automatic variable to access the input
+text being replaced and other useful information. This variable's class
+type is System.Text.RegularExpressions.Match.
+
+The following example replaces each sequence of three digits with the
+character equivalents. The scriptblock runs for each set of three digits
+that needs to be replaced.
+
+    '072101108108111' -replace '\d{3}', {return [char][int]$_.Value}
+
+    Hello
+
+
+Containment operators
+
+The containment operators (-contains, -notcontains, -in, and -notin) are
+similar to the equality operators, except that they always return a BOOLEAN
+value, even when the input is a collection. These operators stop comparing
+as soon as they detect the first match, whereas the equality operators
+evaluate all input members. In a very large collection, these operators
+return quicker than the equality operators.
+
+-contains and -notcontains
+
+Syntax:
+
+    <Collection> -contains <scalar-object>
+    <Collection> -notcontains <scalar-object>
+
+These operators tell whether a set includes a certain element. -contains
+returns TRUE when the right-hand side (scalar-object) matches one of the
+elements in the set. -notcontains returns False instead.
+
+Examples:
+
+    'abc', 'def' -contains 'def'                  # Output: True
+    'abc', 'def' -notcontains 'def'               # Output: False
+    'Windows', 'PowerShell' -contains 'Shell'     # Output: False
+    'Windows', 'PowerShell' -notcontains 'Shell'  # Output: True
+    'abc', 'def', 'ghi' -contains 'abc', 'def'    # Output: False
+    'abc', 'def', 'ghi' -notcontains 'abc', 'def' # Output: True
+
+More complex examples:
+
+    $DomainServers = 'ContosoDC1', 'ContosoDC2', 'ContosoFileServer',
+                     'ContosoDNS', 'ContosoDHCP', 'ContosoWSUS'
+    $thisComputer  = 'ContosoDC2'
+
+    $DomainServers -contains $thisComputer
+    # Output: True
+
+When the right-hand side operand is a collection, these operators convert
+the value to its string representation before comparing it to the left-hand
+side collection.
+
+    $a = 'abc', 'def'
+    'abc', 'def', 'ghi' -contains $a # Output: False
+
+    # The following statements are equivalent
+    $a, 'ghi' -contains $a           # Output: True
+    "$a", 'ghi' -contains $a         # Output: True
+    'abc def', 'ghi' -contains $a    # Output: True
+
+-in and -notin
+
+Syntax:
+
+    <scalar-object> -in <Collection>
+    <scalar-object> -notin <Collection>
+
+The -in and -notin operators were introduced in PowerShell 3 as the
+syntactic reverse of the of -contains and -notcontains operators. -in
+returns TRUE when the left-hand side <scalar-object> matches one of the
+elements in the collection. -notin returns FALSE instead.
+
+The following examples do the same thing that the examples for -contains
+and -notcontains do, but they're written with -in and -notin instead.
+
+    'def' -in 'abc', 'def'                  # Output: True
+    'def' -notin 'abc', 'def'               # Output: False
+    'Shell' -in 'Windows', 'PowerShell'     # Output: False
+    'Shell' -notin 'Windows', 'PowerShell'  # Output: True
+    'abc', 'def' -in 'abc', 'def', 'ghi'    # Output: False
+    'abc', 'def' -notin 'abc', 'def', 'ghi' # Output: True
+
+More complex examples:
+
+    $DomainServers = 'ContosoDC1', 'ContosoDC2', 'ContosoFileServer',
+                     'ContosoDNS', 'ContosoDHCP', 'ContosoWSUS'
+    $thisComputer  = 'ContosoDC2'
+
+    $thisComputer -in $DomainServers
+    # Output: True
+
+When the left-hand side operand is a collection, these operators convert
+the value to its string representation before comparing it to the
+right-hand side collection.
+
+    $a = 'abc', 'def'
+    $a -in 'abc', 'def', 'ghi' # Output: False
+
+    # The following statements are equivalent
+    $a -in $a, 'ghi'           # Output: True
+    $a -in "$a", 'ghi'         # Output: True
+    $a -in 'abc def', 'ghi'    # Output: True
+
+
+Type comparison
+
+The type comparison operators (-is and -isnot) are used to determine if an
+object is a specific type.
+
+Syntax:
+
+    <object> -is <type-reference>
+    <object> -isnot <type-reference>
+
+Example:
+
+    $a = 1
+    $b = '1'
+    $a -is [int]           # Output: True
+    $a -is $b.GetType()    # Output: False
+    $b -isnot [int]        # Output: True
+    $a -isnot $b.GetType() # Output: True
+
+
+Regular expression safety
+
+The number of comparison operations required to match a regular expression
+pattern can increase exponentially if the pattern includes a large number
+of alternation constructs, espcecially when it includes nested optional
+quantifiers. For example, the regular expression pattern ^(a+)+$ is
+designed to match a complete string that contains one or more "a"
+characters. The regular expression engine must use the regular expression
+to follow all possible paths through the data before it can conclude that
+the match is unsuccessful, and the nested parentheses create many
+additional paths through the data.
+
+  [!WARNING] A malicious user can provide input to regular expressions
+  causing a Denial-of-Service attack, also known as a ReDoS attack.
+
+To defend against ReDoS scenarios, create [regex] objects that specify a
+timeout. The regex engine terminates the search for a match when it exceeds
+the time limit. For example, the following code creates a regex object with
+a 2-second timeout:
+
+    $pattern = '^(a+)+$'
+    $regexOptions = 'None'
+    $matchTimeout = [timespan]::FromSeconds(2)
+    $regex = [regex]::new($pattern, $regexOptions, $matchTimeout)
+    $regex.IsMatch('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaX')
+
+After 2 seconds, the regex engine terminates the search and returns the
+following error:
+
+    MethodInvocationException: Exception calling "IsMatch" with "1" argument(s):
+    "The Regex engine has timed out while trying to match a pattern to an input
+    string. This can occur for many reasons, including very large inputs or
+    excessive backtracking caused by nested quantifiers, back-references and other
+    factors."
+
+For more information about the [regex] class and regex performance, see the
+following articles:
+
+-   System.Text.RegularExpressions.Regex
+-   Backtracking in .NET regular expressions
+
+
+See also
+
+-   about_Booleans
+-   about_Operators
+-   about_Regular_Expressions
+-   about_Wildcards
+-   Compare-Object
+-   ForEach-Object
+-   Where-Object
+
+
+PS C:\Windows\System32> "===== Q8 ====="
+===== Q8 =====
+PS C:\Windows\System32> Get-Process | Get-Member -Name *memory*
+
+   TypeName: System.Diagnostics.Process
+
+Name                       MemberType Definition
+----                       ---------- ----------
+NonpagedSystemMemorySize   Property   int NonpagedSystemMemorySize {get;}
+NonpagedSystemMemorySize64 Property   long NonpagedSystemMemorySize64 {get;}
+PagedMemorySize            Property   int PagedMemorySize {get;}
+PagedMemorySize64          Property   long PagedMemorySize64 {get;}
+PagedSystemMemorySize      Property   int PagedSystemMemorySize {get;}
+PagedSystemMemorySize64    Property   long PagedSystemMemorySize64 {get;}
+PeakPagedMemorySize        Property   int PeakPagedMemorySize {get;}
+PeakPagedMemorySize64      Property   long PeakPagedMemorySize64 {get;}
+PeakVirtualMemorySize      Property   int PeakVirtualMemorySize {get;}
+PeakVirtualMemorySize64    Property   long PeakVirtualMemorySize64 {get;}
+PrivateMemorySize          Property   int PrivateMemorySize {get;}
+PrivateMemorySize64        Property   long PrivateMemorySize64 {get;}
+VirtualMemorySize          Property   int VirtualMemorySize {get;}
+VirtualMemorySize64        Property   long VirtualMemorySize64 {get;}
+
+PS C:\Windows\System32> Get-Process | Get-Member -Name WS, WorkingSet64
+
+   TypeName: System.Diagnostics.Process
+
+Name         MemberType    Definition
+----         ----------    ----------
+WS           AliasProperty WS = WorkingSet64
+WorkingSet64 Property      long WorkingSet64 {get;}
+
+PS C:\Windows\System32> Get-Process -Id $PID | Select-Object Name, WorkingSet64
+
+Name WorkingSet64
+---- ------------
+pwsh    220971008
+
+PS C:\Windows\System32> "===== Q9 ====="
+===== Q9 =====
+PS C:\Windows\System32> Get-Help Sort-Object -Parameter Descending
+
+-Descending [<System.Management.Automation.SwitchParameter>]
+    Indicates that `Sort-Object` sorts the objects in descending order. The default is ascending order.
+
+    To sort multiple properties with different sort orders, use a hash table. For example, with a hash
+    table you can sort one property in ascending order and another property in descending order.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Get-Help Select-Object -Parameter First
+
+-First [<System.Int32>]
+    Specifies the number of objects to select from the beginning of a collection of input objects. When
+    you use this parameter with the **Skip** parameter, `Select-Object` selects the first number of
+    objects after skipping the number of objects specified by **Skip**.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name, CPU
+
+Name         CPU
+----         ---
+chrome   1096,25
+chrome    932,61
+chrome    324,62
+claude    232,17
+explorer  197,25
+
+PS C:\Windows\System32> "===== Q10 ====="
+===== Q10 =====
+PS C:\Windows\System32> Get-Command *connection*
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Function        Add-VpnConnection                                  2.0.0.0    VpnClient
+Function        Add-VpnConnectionRoute                             2.0.0.0    VpnClient
+Function        Add-VpnConnectionTriggerApplication                2.0.0.0    VpnClient
+Function        Add-VpnConnectionTriggerDnsConfiguration           2.0.0.0    VpnClient
+Function        Add-VpnConnectionTriggerTrustedNetwork             2.0.0.0    VpnClient
+Function        Get-DAConnectionStatus                             1.0.0.0    NetworkConnectivityStatus
+Function        Get-IscsiConnection                                1.0.0.0    iSCSI
+Function        Get-NetConnectionProfile                           2.0.0.0    NetConnection
+Function        Get-NetTCPConnection                               1.0.0.0    NetTCPIP
+Function        Get-SmbConnection                                  2.0.0.0    SmbShare
+Function        Get-SmbMultichannelConnection                      2.0.0.0    SmbShare
+Function        Get-VpnConnection                                  2.0.0.0    VpnClient
+Function        Get-VpnConnectionTrigger                           2.0.0.0    VpnClient
+Function        Remove-VpnConnection                               2.0.0.0    VpnClient
+Function        Remove-VpnConnectionRoute                          2.0.0.0    VpnClient
+Function        Remove-VpnConnectionTriggerApplication             2.0.0.0    VpnClient
+Function        Remove-VpnConnectionTriggerDnsConfiguration        2.0.0.0    VpnClient
+Function        Remove-VpnConnectionTriggerTrustedNetwork          2.0.0.0    VpnClient
+Function        Set-NetConnectionProfile                           2.0.0.0    NetConnection
+Function        Set-VpnConnection                                  2.0.0.0    VpnClient
+Function        Set-VpnConnectionIPsecConfiguration                2.0.0.0    VpnClient
+Function        Set-VpnConnectionProxy                             2.0.0.0    VpnClient
+Function        Set-VpnConnectionTriggerDnsConfiguration           2.0.0.0    VpnClient
+Function        Set-VpnConnectionTriggerTrustedNetwork             2.0.0.0    VpnClient
+Function        Test-NetConnection                                 1.0.0.0    NetTCPIP
+Function        Update-SmbMultichannelConnection                   2.0.0.0    SmbShare
+Cmdlet          Test-Connection                                    7.0.0.0    Microsoft.PowerShell.Management
+
+PS C:\Windows\System32> Get-Help Test-NetConnection -Parameter Port
+
+-Port <int>
+
+    Обязательно?                    true
+    Позиция?                    Именованный
+    Принимать входные данные конвейера?       true (ByPropertyName)
+    Имя набора параметров           RemotePort
+    Псевдонимы                      RemotePort
+    Динамический?                     false
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Get-Help Test-Connection -Parameter TcpPort
+
+-TcpPort <System.Int32>
+    Specifies the TCP port number on the target to be used in the TCP connection test.
+
+    The cmdlet attempts to make a TCP connection to the specified port on the target.
+
+    - The cmdlet returns `$true` if a connection is made.
+    - The cmdlet returns `$false` if a connection is not made.
+
+    Обязательно?                    true
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Test-NetConnection google.com -Port 443
+
+ComputerName     : google.com
+RemoteAddress    : 142.251.20.139
+RemotePort       : 443
+InterfaceAlias   : Беспроводная сеть
+SourceAddress    : 192.168.162.158
+TcpTestSucceeded : True
+
+PS C:\Windows\System32> "===== Q11 ====="
+===== Q11 =====
+PS C:\Windows\System32> Get-Command *csv*
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Alias           epcsv -> Export-Csv
+Alias           ipcsv -> Import-Csv
+Function        Clear-PcsvDeviceLog                                1.0.0.0    PcsvDevice
+Function        Get-PcsvDevice                                     1.0.0.0    PcsvDevice
+Function        Get-PcsvDeviceLog                                  1.0.0.0    PcsvDevice
+Function        Restart-PcsvDevice                                 1.0.0.0    PcsvDevice
+Function        Set-PcsvDeviceBootConfiguration                    1.0.0.0    PcsvDevice
+Function        Set-PcsvDeviceNetworkConfiguration                 1.0.0.0    PcsvDevice
+Function        Set-PcsvDeviceUserPassword                         1.0.0.0    PcsvDevice
+Function        Start-PcsvDevice                                   1.0.0.0    PcsvDevice
+Function        Stop-PcsvDevice                                    1.0.0.0    PcsvDevice
+Cmdlet          ConvertFrom-Csv                                    7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          ConvertTo-Csv                                      7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          Export-Csv                                         7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          Import-Csv                                         7.0.0.0    Microsoft.PowerShell.Utility
+Application     ucsvc.exe                                          10.0.2610… C:\Windows\system32\ucsvc.exe
+
+PS C:\Windows\System32> Get-Help Import-Csv -Parameter Delimiter
+
+-Delimiter [<System.Char>]
+    Specifies the delimiter that separates the property values in the CSV file. The default is a comma
+    (`,`).
+
+    Enter a character, such as a colon (`:`). To specify a semicolon (`;`), enclose it in single
+    quotation marks. To specify escaped special characters such as tab (`` `t ``), enclose it in double
+    quotation marks.
+
+    If the specified character doesn't match the actual delimiter in the CSV data, `Import-Csv` can't
+    parse each column into distinct properties. In this case, it outputs one **PSCustomObject** per
+    row, each containing a single property whose name is the full header and whose value is the row
+    text.
+
+    Обязательно?                    false
+    Позиция?                    1
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> "===== Q12 ====="
+===== Q12 =====
+PS C:\Windows\System32> Get-Command *executionpolicy*
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Cmdlet          Get-ExecutionPolicy                                7.0.0.0    Microsoft.PowerShell.Security
+Cmdlet          Set-ExecutionPolicy                                7.0.0.0    Microsoft.PowerShell.Security
+
+PS C:\Windows\System32> Get-Help Get-ExecutionPolicy -Parameter List
+
+-List [<System.Management.Automation.SwitchParameter>]
+    Gets all execution policy values for the session. By default, `Get-ExecutionPolicy` gets only the
+    effective execution policy.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Get-ExecutionPolicy -List
+
+        Scope ExecutionPolicy
+        ----- ---------------
+MachinePolicy       Undefined
+   UserPolicy       Undefined
+      Process       Undefined
+  CurrentUser       Undefined
+ LocalMachine    RemoteSigned
+
+PS C:\Windows\System32> Get-Help about_*execution*
+
+
+ABOUT_EXECUTION_POLICIES
+
+
+Short description
+
+Describes the PowerShell execution policies and explains how to manage
+them.
+
+
+Long description
+
+PowerShell's execution policy is a safety feature that controls the
+conditions under which PowerShell loads configuration files and runs
+scripts. This feature helps prevent the execution of malicious scripts.
+
+On a Windows computer you can set an execution policy for the local
+computer, for the current user, or for a particular session. You can also
+use a Group Policy setting to set execution policies for computers and
+users.
+
+Execution policies for the local computer and current user are stored in
+the PowerShell configuration files. You don't need to set execution
+policies in your PowerShell profile. The execution policy for a particular
+session is stored only in memory and is lost when the session is closed.
+
+The execution policy isn't a security boundary, it's defense in depth. For
+example, users can easily bypass a policy by typing the script contents at
+the command line when they can't run a script. Instead, the execution
+policy helps users to set basic rules and prevents them from violating them
+unintentionally.
+
+For more information about security boundaries, see the _Security service
+criteria_ section of PowerShell security features.
+
+On non-Windows computers, the default execution policy is UNRESTRICTED and
+can't be changed. The Set-ExecutionPolicy cmdlet is available, but
+PowerShell displays a console message that it's not supported. While
+Get-ExecutionPolicy returns UNRESTRICTED on non-Windows platforms, the
+behavior really matches BYPASS because those platforms don't implement the
+Windows Security Zones.
+
+
+PowerShell execution policies
+
+Enforcement of these policies only occurs on Windows platforms. The
+PowerShell execution policies are as follows:
+
+-   AllSigned
+
+    -   Scripts can run.
+    -   Requires that all scripts and configuration files be signed by a
+        trusted publisher, including scripts that you write on the local
+        computer.
+    -   Prompts you before running scripts from publishers that you haven't
+        yet classified as trusted or untrusted.
+    -   Risks running signed, but malicious, scripts.
+
+-   Bypass
+
+    -   Nothing is blocked and there are no warnings or prompts.
+    -   This execution policy is designed for configurations in which a
+        PowerShell script is built into a larger application or for
+        configurations in which PowerShell is the foundation for a program
+        that has its own security model.
+
+-   Default
+
+    -   Sets the default execution policy.
+    -   REMOTESIGNED for Windows clients and servers.
+
+-   RemoteSigned
+
+    -   The default execution policy for Windows computers.
+    -   Scripts can run.
+    -   Requires a digital signature from a trusted publisher on scripts
+        and configuration files that are downloaded from the internet which
+        includes email and instant messaging programs.
+    -   Doesn't require digital signatures on scripts that are written on
+        the local computer and not downloaded from the internet.
+    -   Runs scripts that are downloaded from the internet and not signed,
+        if the scripts are unblocked, such as by using the Unblock-File
+        cmdlet.
+    -   Risks running unsigned scripts from sources other than the internet
+        and signed scripts that could be malicious.
+
+-   Restricted
+
+    -   Permits individual commands, but doesn't allow scripts.
+    -   Prevents running of all script files, including formatting and
+        configuration files (.ps1xml), module script files (.psm1), and
+        PowerShell profiles (.ps1).
+
+-   Undefined
+
+    -   There is no execution policy set in the current scope.
+    -   If the execution policy in all scopes is UNDEFINED, the effective
+        execution policy is RESTRICTED for Windows clients and REMOTESIGNED
+        for Windows Server.
+
+-   Unrestricted
+
+    -   The default execution policy for non-Windows computers and can't be
+        changed.
+    -   Unsigned scripts can run. There is a risk of running malicious
+        scripts.
+    -   Warns the user before running scripts and configuration files that
+        are not from the local intranet zone.
+
+      [!NOTE] On systems that don't distinguish Universal Naming Convention
+      (UNC) paths from internet paths, scripts that are identified by a UNC
+      path might not be permitted to run with the REMOTESIGNED execution
+      policy.
+
+
+Execution policy scope and precedence
+
+You can set an execution policy that's effective only in a particular
+scope. The parameter accepts the following values:
+
+-   MachinePolicy - Set by a Group Policy for all users of the computer
+-   UserPolicy - Set by a Group Policy for the current user of the computer
+-   Process - Affects only the current PowerShell session
+-   CurrentUser - Affects only the current user
+-   LocalMachine - Default scope that affects all users of the computer
+
+  [!NOTE] MachinePolicy and UserPolicy are set by Group Policies. If you
+  try to set the scope to one of these values, PowerShell displays an error
+  message that the scope is set by a Group Policy and can't be changed.
+
+If the Execution Policy isn't defined by Group Policy, the effective
+execution policy is determined by the order of precedence as follows:
+
+-   Process - Highest precedence. The Process scope only affects the
+    current PowerShell session. The execution policy is saved in the
+    environment variable $Env:PSExecutionPolicyPreference, rather than the
+    registry. When the PowerShell session is closed, the variable and value
+    are deleted.
+-   CurrentUser - Second highest precedence. The setting is stored in the
+    user-specific powershell.config.json file.
+-   LocalMachine - Lowest precedence. The setting is stored in the
+    $PSHOME/powershell.config.json file.
+
+For more information about the powershell.config.json file, see
+about_PowerShell_Config.
+
+
+Managing the execution policy with PowerShell
+
+To get the effective execution policy for the current PowerShell session,
+use the Get-ExecutionPolicy cmdlet.
+
+The following command gets the effective execution policy:
+
+    Get-ExecutionPolicy
+
+To get all of the execution policies that affect the current session and
+display them in precedence order:
+
+    Get-ExecutionPolicy -List
+
+The result looks similar to the following sample output:
+
+            Scope ExecutionPolicy
+            ----- ---------------
+    MachinePolicy       Undefined
+       UserPolicy       Undefined
+          Process       Undefined
+      CurrentUser    RemoteSigned
+     LocalMachine       AllSigned
+
+In this case, the effective execution policy is REMOTESIGNED because the
+execution policy for the current user takes precedence over the execution
+policy set for the local computer.
+
+To get the execution policy set for a particular scope, use the SCOPE
+parameter of Get-ExecutionPolicy.
+
+For example, the following command gets the execution policy for the
+CURRENTUSER scope:
+
+    Get-ExecutionPolicy -Scope CurrentUser
+
+Change the execution policy
+
+To change the PowerShell execution policy on your Windows computer, use the
+Set-ExecutionPolicy cmdlet. The change is effective immediately. You don't
+need to restart PowerShell.
+
+If you set the execution policy for the scopes LOCALMACHINE or the
+CURRENTUSER, the change is saved in the configuration file and remains
+effective until you change it again.
+
+If you set the execution policy for the PROCESS scope, it's not saved in
+the configuration file. The execution policy is retained until the current
+process and any child processes are closed.
+
+  [!NOTE] In Windows Vista and later versions of Windows, to run commands
+  that change the execution policy for the local computer, LOCALMACHINE
+  scope, start PowerShell with the RUN AS ADMINISTRATOR option.
+
+To change your execution policy:
+
+    Set-ExecutionPolicy -ExecutionPolicy <PolicyName>
+
+For example:
+
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
+
+To set the execution policy in a particular scope:
+
+    Set-ExecutionPolicy -ExecutionPolicy <PolicyName> -Scope <scope>
+
+For example:
+
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+A command to change an execution policy can succeed but still not change
+the effective execution policy.
+
+For example, a command that sets the execution policy for the local
+computer can succeed but be overridden by the execution policy for the
+current user.
+
+Remove the execution policy
+
+To remove the execution policy for a particular scope, set the execution
+policy to UNDEFINED.
+
+For example, to remove the execution policy for all the users of the local
+computer:
+
+    Set-ExecutionPolicy -ExecutionPolicy Undefined -Scope LocalMachine
+
+To remove the execution policy for a SCOPE:
+
+    Set-ExecutionPolicy -ExecutionPolicy Undefined -Scope CurrentUser
+
+If no execution policy is set in any scope, the effective execution policy
+is RESTRICTED, which is the default for Windows clients.
+
+Set a different policy for one session
+
+You can use the EXECUTIONPOLICY parameter of pwsh.exe to set an execution
+policy for a new PowerShell session. The policy affects only the current
+session and child sessions.
+
+To set the execution policy for a new session, start PowerShell at the
+command line, such as cmd.exe or from PowerShell, and then use the
+EXECUTIONPOLICY parameter of pwsh.exe to set the execution policy.
+
+For example:
+
+    pwsh.exe -ExecutionPolicy AllSigned
+
+The execution policy that you set isn't stored in the configuration file.
+Instead, it's stored in the $Env:PSExecutionPolicyPreference environment
+variable. The variable is deleted when you close the session in which the
+policy is set. You can't change the policy by editing the variable value.
+
+During the session, the execution policy that's set for the session takes
+precedence over an execution policy that's set in the configuration file
+for the local computer or current user. However, it doesn't take precedence
+over the execution policy set by using a Group Policy.
+
+
+Use Group Policy to manage execution policy
+
+You can use the TURN ON SCRIPT EXECUTION Group Policy setting to manage the
+execution policy of computers in your enterprise. The Group Policy setting
+overrides the execution policies set in PowerShell in all scopes.
+
+The TURN ON SCRIPT EXECUTION policy settings are as follows:
+
+-   If you disable TURN ON SCRIPT EXECUTION, scripts don't run. This is
+    equivalent to the RESTRICTED execution policy.
+
+-   If you enable TURN ON SCRIPT EXECUTION, you can select an execution
+    policy. The Group Policy settings are equivalent to the following
+    execution policy settings:
+
+      Group Policy                                    Execution Policy
+      ----------------------------------------------- ------------------
+      Allow all scripts                               Unrestricted
+      Allow local scripts and remote signed scripts   RemoteSigned
+      Allow only signed scripts                       AllSigned
+
+-   If TURN ON SCRIPT EXECUTION isn't configured, it has no effect. The
+    execution policy set in PowerShell is effective.
+
+The PowerShellCoreExecutionPolicy.adm and
+PowerShellCoreExecutionPolicy.admx files add the TURN ON SCRIPT EXECUTION
+policy to the Computer Configuration and User Configuration nodes in Group
+Policy Editor in the following path:
+
+Administrative Templates\Windows Components\Windows PowerShell
+
+Policies set in the Computer Configuration node take precedence over
+policies set in the User Configuration node.
+
+For more information, see about_Group_Policy_Settings.
+
+
+Manage signed and unsigned scripts
+
+In Windows, programs like Internet Explorer and Microsoft Edge add an
+alternate data stream to files that are downloaded. This marks the file as
+"coming from the Internet". If your PowerShell execution policy is
+REMOTESIGNED, PowerShell won't run unsigned scripts that are downloaded
+from the internet which includes email and instant messaging programs.
+
+You can sign the script or elect to run an unsigned script without changing
+the execution policy.
+
+Beginning in PowerShell 3.0, you can use the STREAM parameter of the
+Get-Item cmdlet to detect files that are blocked because they were
+downloaded from the internet. Use the Unblock-File cmdlet to unblock the
+scripts so that you can run them in PowerShell.
+
+For more information, see about_Signing, Get-Item, and Unblock-File.
+
+  [!NOTE] Other methods of downloading files may not mark the files as
+  coming from the Internet Zone. Some examples include:
+
+  -   curl.exe
+  -   Invoke-RestMethod
+  -   Invoke-WebRequest
+
+
+Execution policy on Windows Server Core and Windows Nano Server
+
+When PowerShell 6 is run on Windows Server Core or Windows Nano Server
+under certain conditions, execution policies can fail with the following
+error:
+
+    AuthorizationManager check failed.
+    At line:1 char:1
+    + C:\scriptpath\scriptname.ps1
+    + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+        + FullyQualifiedErrorId : UnauthorizedAccess
+
+PowerShell uses APIs in the Windows Desktop Shell (explorer.exe) to
+validate the Zone of a script file. The Windows Shell isn't available on
+Windows Server Core and Windows Nano Server.
+
+You could also get this error on any Windows system if the Windows Desktop
+Shell is unavailable or unresponsive. For example, during sign on, a
+PowerShell logon script could start execution before the Windows Desktop is
+ready, resulting in failure.
+
+Using an execution policy of BYPASS or ALLSIGNED doesn't require a Zone
+check which avoids the problem.
+
+
+See also
+
+-   about_Environment_Variables
+-   about_Group_Policy_Settings
+-   about_Pwsh
+-   about_Signing
+-   Get-ExecutionPolicy
+-   Set-ExecutionPolicy
+-   Get-Item
+-   Unblock-File
+PS C:\Windows\System32> Get-Help about_Execution_Policies | Select-String 'Scope' -Context 0,1 | Select-Object -First 8
+
+>
+
+ABOUT_EXECUTION_POLICIES
+
+
+Short description
+
+Describes the PowerShell execution policies and explains how to manage
+them.
+
+
+Long description
+
+PowerShell's execution policy is a safety feature that controls the
+conditions under which PowerShell loads configuration files and runs
+scripts. This feature helps prevent the execution of malicious scripts.
+
+On a Windows computer you can set an execution policy for the local
+computer, for the current user, or for a particular session. You can also
+use a Group Policy setting to set execution policies for computers and
+users.
+
+Execution policies for the local computer and current user are stored in
+the PowerShell configuration files. You don't need to set execution
+policies in your PowerShell profile. The execution policy for a particular
+session is stored only in memory and is lost when the session is closed.
+
+The execution policy isn't a security boundary, it's defense in depth. For
+example, users can easily bypass a policy by typing the script contents at
+the command line when they can't run a script. Instead, the execution
+policy helps users to set basic rules and prevents them from violating them
+unintentionally.
+
+For more information about security boundaries, see the _Security service
+criteria_ section of PowerShell security features.
+
+On non-Windows computers, the default execution policy is UNRESTRICTED and
+can't be changed. The Set-ExecutionPolicy cmdlet is available, but
+PowerShell displays a console message that it's not supported. While
+Get-ExecutionPolicy returns UNRESTRICTED on non-Windows platforms, the
+behavior really matches BYPASS because those platforms don't implement the
+Windows Security Zones.
+
+
+PowerShell execution policies
+
+Enforcement of these policies only occurs on Windows platforms. The
+PowerShell execution policies are as follows:
+
+-   AllSigned
+
+    -   Scripts can run.
+    -   Requires that all scripts and configuration files be signed by a
+        trusted publisher, including scripts that you write on the local
+        computer.
+    -   Prompts you before running scripts from publishers that you haven't
+        yet classified as trusted or untrusted.
+    -   Risks running signed, but malicious, scripts.
+
+-   Bypass
+
+    -   Nothing is blocked and there are no warnings or prompts.
+    -   This execution policy is designed for configurations in which a
+        PowerShell script is built into a larger application or for
+        configurations in which PowerShell is the foundation for a program
+        that has its own security model.
+
+-   Default
+
+    -   Sets the default execution policy.
+    -   REMOTESIGNED for Windows clients and servers.
+
+-   RemoteSigned
+
+    -   The default execution policy for Windows computers.
+    -   Scripts can run.
+    -   Requires a digital signature from a trusted publisher on scripts
+        and configuration files that are downloaded from the internet which
+        includes email and instant messaging programs.
+    -   Doesn't require digital signatures on scripts that are written on
+        the local computer and not downloaded from the internet.
+    -   Runs scripts that are downloaded from the internet and not signed,
+        if the scripts are unblocked, such as by using the Unblock-File
+        cmdlet.
+    -   Risks running unsigned scripts from sources other than the internet
+        and signed scripts that could be malicious.
+
+-   Restricted
+
+    -   Permits individual commands, but doesn't allow scripts.
+    -   Prevents running of all script files, including formatting and
+        configuration files (.ps1xml), module script files (.psm1), and
+        PowerShell profiles (.ps1).
+
+-   Undefined
+
+    -   There is no execution policy set in the current scope.
+    -   If the execution policy in all scopes is UNDEFINED, the effective
+        execution policy is RESTRICTED for Windows clients and REMOTESIGNED
+        for Windows Server.
+
+-   Unrestricted
+
+    -   The default execution policy for non-Windows computers and can't be
+        changed.
+    -   Unsigned scripts can run. There is a risk of running malicious
+        scripts.
+    -   Warns the user before running scripts and configuration files that
+        are not from the local intranet zone.
+
+      [!NOTE] On systems that don't distinguish Universal Naming Convention
+      (UNC) paths from internet paths, scripts that are identified by a UNC
+      path might not be permitted to run with the REMOTESIGNED execution
+      policy.
+
+
+Execution policy scope and precedence
+
+You can set an execution policy that's effective only in a particular
+scope. The parameter accepts the following values:
+
+-   MachinePolicy - Set by a Group Policy for all users of the computer
+-   UserPolicy - Set by a Group Policy for the current user of the computer
+-   Process - Affects only the current PowerShell session
+-   CurrentUser - Affects only the current user
+-   LocalMachine - Default scope that affects all users of the computer
+
+  [!NOTE] MachinePolicy and UserPolicy are set by Group Policies. If you
+  try to set the scope to one of these values, PowerShell displays an error
+  message that the scope is set by a Group Policy and can't be changed.
+
+If the Execution Policy isn't defined by Group Policy, the effective
+execution policy is determined by the order of precedence as follows:
+
+-   Process - Highest precedence. The Process scope only affects the
+    current PowerShell session. The execution policy is saved in the
+    environment variable $Env:PSExecutionPolicyPreference, rather than the
+    registry. When the PowerShell session is closed, the variable and value
+    are deleted.
+-   CurrentUser - Second highest precedence. The setting is stored in the
+    user-specific powershell.config.json file.
+-   LocalMachine - Lowest precedence. The setting is stored in the
+    $PSHOME/powershell.config.json file.
+
+For more information about the powershell.config.json file, see
+about_PowerShell_Config.
+
+
+Managing the execution policy with PowerShell
+
+To get the effective execution policy for the current PowerShell session,
+use the Get-ExecutionPolicy cmdlet.
+
+The following command gets the effective execution policy:
+
+    Get-ExecutionPolicy
+
+To get all of the execution policies that affect the current session and
+display them in precedence order:
+
+    Get-ExecutionPolicy -List
+
+The result looks similar to the following sample output:
+
+            Scope ExecutionPolicy
+            ----- ---------------
+    MachinePolicy       Undefined
+       UserPolicy       Undefined
+          Process       Undefined
+      CurrentUser    RemoteSigned
+     LocalMachine       AllSigned
+
+In this case, the effective execution policy is REMOTESIGNED because the
+execution policy for the current user takes precedence over the execution
+policy set for the local computer.
+
+To get the execution policy set for a particular scope, use the SCOPE
+parameter of Get-ExecutionPolicy.
+
+For example, the following command gets the execution policy for the
+CURRENTUSER scope:
+
+    Get-ExecutionPolicy -Scope CurrentUser
+
+Change the execution policy
+
+To change the PowerShell execution policy on your Windows computer, use the
+Set-ExecutionPolicy cmdlet. The change is effective immediately. You don't
+need to restart PowerShell.
+
+If you set the execution policy for the scopes LOCALMACHINE or the
+CURRENTUSER, the change is saved in the configuration file and remains
+effective until you change it again.
+
+If you set the execution policy for the PROCESS scope, it's not saved in
+the configuration file. The execution policy is retained until the current
+process and any child processes are closed.
+
+  [!NOTE] In Windows Vista and later versions of Windows, to run commands
+  that change the execution policy for the local computer, LOCALMACHINE
+  scope, start PowerShell with the RUN AS ADMINISTRATOR option.
+
+To change your execution policy:
+
+    Set-ExecutionPolicy -ExecutionPolicy <PolicyName>
+
+For example:
+
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
+
+To set the execution policy in a particular scope:
+
+    Set-ExecutionPolicy -ExecutionPolicy <PolicyName> -Scope <scope>
+
+For example:
+
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+A command to change an execution policy can succeed but still not change
+the effective execution policy.
+
+For example, a command that sets the execution policy for the local
+computer can succeed but be overridden by the execution policy for the
+current user.
+
+Remove the execution policy
+
+To remove the execution policy for a particular scope, set the execution
+policy to UNDEFINED.
+
+For example, to remove the execution policy for all the users of the local
+computer:
+
+    Set-ExecutionPolicy -ExecutionPolicy Undefined -Scope LocalMachine
+
+To remove the execution policy for a SCOPE:
+
+    Set-ExecutionPolicy -ExecutionPolicy Undefined -Scope CurrentUser
+
+If no execution policy is set in any scope, the effective execution policy
+is RESTRICTED, which is the default for Windows clients.
+
+Set a different policy for one session
+
+You can use the EXECUTIONPOLICY parameter of pwsh.exe to set an execution
+policy for a new PowerShell session. The policy affects only the current
+session and child sessions.
+
+To set the execution policy for a new session, start PowerShell at the
+command line, such as cmd.exe or from PowerShell, and then use the
+EXECUTIONPOLICY parameter of pwsh.exe to set the execution policy.
+
+For example:
+
+    pwsh.exe -ExecutionPolicy AllSigned
+
+The execution policy that you set isn't stored in the configuration file.
+Instead, it's stored in the $Env:PSExecutionPolicyPreference environment
+variable. The variable is deleted when you close the session in which the
+policy is set. You can't change the policy by editing the variable value.
+
+During the session, the execution policy that's set for the session takes
+precedence over an execution policy that's set in the configuration file
+for the local computer or current user. However, it doesn't take precedence
+over the execution policy set by using a Group Policy.
+
+
+Use Group Policy to manage execution policy
+
+You can use the TURN ON SCRIPT EXECUTION Group Policy setting to manage the
+execution policy of computers in your enterprise. The Group Policy setting
+overrides the execution policies set in PowerShell in all scopes.
+
+The TURN ON SCRIPT EXECUTION policy settings are as follows:
+
+-   If you disable TURN ON SCRIPT EXECUTION, scripts don't run. This is
+    equivalent to the RESTRICTED execution policy.
+
+-   If you enable TURN ON SCRIPT EXECUTION, you can select an execution
+    policy. The Group Policy settings are equivalent to the following
+    execution policy settings:
+
+      Group Policy                                    Execution Policy
+      ----------------------------------------------- ------------------
+      Allow all scripts                               Unrestricted
+      Allow local scripts and remote signed scripts   RemoteSigned
+      Allow only signed scripts                       AllSigned
+
+-   If TURN ON SCRIPT EXECUTION isn't configured, it has no effect. The
+    execution policy set in PowerShell is effective.
+
+The PowerShellCoreExecutionPolicy.adm and
+PowerShellCoreExecutionPolicy.admx files add the TURN ON SCRIPT EXECUTION
+policy to the Computer Configuration and User Configuration nodes in Group
+Policy Editor in the following path:
+
+Administrative Templates\Windows Components\Windows PowerShell
+
+Policies set in the Computer Configuration node take precedence over
+policies set in the User Configuration node.
+
+For more information, see about_Group_Policy_Settings.
+
+
+Manage signed and unsigned scripts
+
+In Windows, programs like Internet Explorer and Microsoft Edge add an
+alternate data stream to files that are downloaded. This marks the file as
+"coming from the Internet". If your PowerShell execution policy is
+REMOTESIGNED, PowerShell won't run unsigned scripts that are downloaded
+from the internet which includes email and instant messaging programs.
+
+You can sign the script or elect to run an unsigned script without changing
+the execution policy.
+
+Beginning in PowerShell 3.0, you can use the STREAM parameter of the
+Get-Item cmdlet to detect files that are blocked because they were
+downloaded from the internet. Use the Unblock-File cmdlet to unblock the
+scripts so that you can run them in PowerShell.
+
+For more information, see about_Signing, Get-Item, and Unblock-File.
+
+  [!NOTE] Other methods of downloading files may not mark the files as
+  coming from the Internet Zone. Some examples include:
+
+  -   curl.exe
+  -   Invoke-RestMethod
+  -   Invoke-WebRequest
+
+
+Execution policy on Windows Server Core and Windows Nano Server
+
+When PowerShell 6 is run on Windows Server Core or Windows Nano Server
+under certain conditions, execution policies can fail with the following
+error:
+
+    AuthorizationManager check failed.
+    At line:1 char:1
+    + C:\scriptpath\scriptname.ps1
+    + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+        + FullyQualifiedErrorId : UnauthorizedAccess
+
+PowerShell uses APIs in the Windows Desktop Shell (explorer.exe) to
+validate the Zone of a script file. The Windows Shell isn't available on
+Windows Server Core and Windows Nano Server.
+
+You could also get this error on any Windows system if the Windows Desktop
+Shell is unavailable or unresponsive. For example, during sign on, a
+PowerShell logon script could start execution before the Windows Desktop is
+ready, resulting in failure.
+
+Using an execution policy of BYPASS or ALLSIGNED doesn't require a Zone
+check which avoids the problem.
+
+
+See also
+
+-   about_Environment_Variables
+-   about_Group_Policy_Settings
+-   about_Pwsh
+-   about_Signing
+-   Get-ExecutionPolicy
+-   Set-ExecutionPolicy
+-   Get-Item
+-   Unblock-File
+
+
+PS C:\Windows\System32> "===== Q13 ====="
+===== Q13 =====
+PS C:\Windows\System32> Get-Help Get-EventLog
+
+Имя
+    Get-EventLog
+
+СИНТАКСИС
+    Get-EventLog [-LogName] <string> [[-InstanceId] <long[]>] [<CommonParameters>]
+
+    Get-EventLog [<CommonParameters>]
+
+
+ПСЕВДОНИМЫ
+    Отсутствует
+
+
+ПРИМЕЧАНИЯ
+    Команде Get-Help не удалось найти файлы справки для этого командлета на этом компьютере. Она отображает только част
+    ь справки.
+        — Чтобы скачать и установить файлы справки для модуля, включающего этот командлет, воспользуйтесь командой Upda
+    te-Help.
+        — Чтобы просмотреть раздел справки для этого командлета в Интернете, введите: "Get-Help Get-EventLog -Online" и
+    ли
+           перейдите к https://go.microsoft.com/fwlink/?LinkID=113314.
+
+
+PS C:\Windows\System32> Get-Command *event*
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Function        Add-NetEventNetworkAdapter                         1.0.0.0    NetEventPacketCapture
+Function        Add-NetEventPacketCaptureProvider                  1.0.0.0    NetEventPacketCapture
+Function        Add-NetEventProvider                               1.0.0.0    NetEventPacketCapture
+Function        Add-NetEventVFPProvider                            1.0.0.0    NetEventPacketCapture
+Function        Add-NetEventVmNetworkAdapter                       1.0.0.0    NetEventPacketCapture
+Function        Add-NetEventVmSwitch                               1.0.0.0    NetEventPacketCapture
+Function        Add-NetEventVmSwitchProvider                       1.0.0.0    NetEventPacketCapture
+Function        Add-NetEventWFPCaptureProvider                     1.0.0.0    NetEventPacketCapture
+Function        Clear-EventLog                                     1.0        Microsoft.PowerShell.Management
+Function        Get-EventLog                                       1.0        Microsoft.PowerShell.Management
+Function        Get-NetEventNetworkAdapter                         1.0.0.0    NetEventPacketCapture
+Function        Get-NetEventPacketCaptureProvider                  1.0.0.0    NetEventPacketCapture
+Function        Get-NetEventProvider                               1.0.0.0    NetEventPacketCapture
+Function        Get-NetEventSession                                1.0.0.0    NetEventPacketCapture
+Function        Get-NetEventVFPProvider                            1.0.0.0    NetEventPacketCapture
+Function        Get-NetEventVmNetworkAdapter                       1.0.0.0    NetEventPacketCapture
+Function        Get-NetEventVmSwitch                               1.0.0.0    NetEventPacketCapture
+Function        Get-NetEventVmSwitchProvider                       1.0.0.0    NetEventPacketCapture
+Function        Get-NetEventWFPCaptureProvider                     1.0.0.0    NetEventPacketCapture
+Function        Limit-EventLog                                     1.0        Microsoft.PowerShell.Management
+Function        New-EventLog                                       1.0        Microsoft.PowerShell.Management
+Function        New-NetEventSession                                1.0.0.0    NetEventPacketCapture
+Function        Register-WmiEvent                                  1.0        Microsoft.PowerShell.Management
+Function        Remove-EventLog                                    1.0        Microsoft.PowerShell.Management
+Function        Remove-NetEventNetworkAdapter                      1.0.0.0    NetEventPacketCapture
+Function        Remove-NetEventPacketCaptureProvider               1.0.0.0    NetEventPacketCapture
+Function        Remove-NetEventProvider                            1.0.0.0    NetEventPacketCapture
+Function        Remove-NetEventSession                             1.0.0.0    NetEventPacketCapture
+Function        Remove-NetEventVFPProvider                         1.0.0.0    NetEventPacketCapture
+Function        Remove-NetEventVmNetworkAdapter                    1.0.0.0    NetEventPacketCapture
+Function        Remove-NetEventVmSwitch                            1.0.0.0    NetEventPacketCapture
+Function        Remove-NetEventVmSwitchProvider                    1.0.0.0    NetEventPacketCapture
+Function        Remove-NetEventWFPCaptureProvider                  1.0.0.0    NetEventPacketCapture
+Function        Set-NetEventPacketCaptureProvider                  1.0.0.0    NetEventPacketCapture
+Function        Set-NetEventProvider                               1.0.0.0    NetEventPacketCapture
+Function        Set-NetEventSession                                1.0.0.0    NetEventPacketCapture
+Function        Set-NetEventVFPProvider                            1.0.0.0    NetEventPacketCapture
+Function        Set-NetEventVmSwitchProvider                       1.0.0.0    NetEventPacketCapture
+Function        Set-NetEventWFPCaptureProvider                     1.0.0.0    NetEventPacketCapture
+Function        Show-EventLog                                      1.0        Microsoft.PowerShell.Management
+Function        Start-NetEventSession                              1.0.0.0    NetEventPacketCapture
+Function        Stop-NetEventSession                               1.0.0.0    NetEventPacketCapture
+Function        Write-EventLog                                     1.0        Microsoft.PowerShell.Management
+Cmdlet          Clear-EventLog                                     3.1.0.0    Microsoft.PowerShell.Management
+Cmdlet          Disable-BcdElementEventLogging                     1.0.0      Microsoft.Windows.Bcd.Cmdlets
+Cmdlet          Enable-BcdElementEventLogging                      1.0.0      Microsoft.Windows.Bcd.Cmdlets
+Cmdlet          Get-Event                                          7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          Get-EventLog                                       3.1.0.0    Microsoft.PowerShell.Management
+Cmdlet          Get-EventSubscriber                                7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          Get-WinEvent                                       7.0.0.0    Microsoft.PowerShell.Diagnostics
+Cmdlet          Limit-EventLog                                     3.1.0.0    Microsoft.PowerShell.Management
+Cmdlet          New-Event                                          7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          New-EventLog                                       3.1.0.0    Microsoft.PowerShell.Management
+Cmdlet          New-WinEvent                                       7.0.0.0    Microsoft.PowerShell.Diagnostics
+Cmdlet          Register-CimIndicationEvent                        7.0.0.0    CimCmdlets
+Cmdlet          Register-EngineEvent                               7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          Register-ObjectEvent                               7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          Register-WmiEvent                                  3.1.0.0    Microsoft.PowerShell.Management
+Cmdlet          Remove-Event                                       7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          Remove-EventLog                                    3.1.0.0    Microsoft.PowerShell.Management
+Cmdlet          Show-EventLog                                      3.1.0.0    Microsoft.PowerShell.Management
+Cmdlet          Unregister-Event                                   7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          Wait-Event                                         7.0.0.0    Microsoft.PowerShell.Utility
+Cmdlet          Write-EventLog                                     3.1.0.0    Microsoft.PowerShell.Management
+Application     eventcreate.exe                                    10.0.2610… C:\Windows\system32\eventcreate.exe
+Application     eventvwr.exe                                       10.0.2610… C:\Windows\system32\eventvwr.exe
+Application     eventvwr.msc                                       0.0.0.0    C:\Windows\system32\eventvwr.msc
+Application     SystemPropertiesDataExecutionPrevention.exe        10.0.2610… C:\Windows\system32\SystemPropertiesData…
+
+PS C:\Windows\System32> Get-Help Get-WinEvent -Parameter MaxEvents
+
+-MaxEvents [<System.Int64>]
+    Specifies the maximum number of events that are returned. Enter an integer such as 100. The default
+    is to return all the events in the logs or files.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Get-WinEvent -LogName System -MaxEvents 20
+
+   ProviderName: Microsoft-Windows-Configuration-Change-Monitor
+
+TimeCreated                     Id LevelDisplayName Message
+-----------                     -- ---------------- -------
+10.12.2026 11:38:15              1 Сведения
+
+   ProviderName: Service Control Manager
+
+TimeCreated                     Id LevelDisplayName Message
+-----------                     -- ---------------- -------
+10.12.2026 11:33:19           7040 Сведения         Тип запуска службы "IsolationSession" был изменен с "Автоматически…
+10.12.2026 11:32:49           7040 Сведения         Тип запуска службы "IsolationSession" был изменен с "Вручную" на "…
+10.12.2026 11:23:33           7040 Сведения         Тип запуска службы "IsolationSession" был изменен с "Автоматически…
+10.12.2026 11:23:03           7040 Сведения         Тип запуска службы "IsolationSession" был изменен с "Вручную" на "…
+
+   ProviderName: Microsoft-Windows-Kernel-General
+
+TimeCreated                     Id LevelDisplayName Message
+-----------                     -- ---------------- -------
+10.12.2026 11:23:02             16 Сведения         Журнал доступа в кусте \??\C:\ProgramData\Microsoft\Windows\AppRep…
+
+   ProviderName: mtkwecx
+
+TimeCreated                     Id LevelDisplayName Message
+-----------                     -- ---------------- -------
+10.12.2026 11:18:04           1035 Сведения         Send EAPOL
+10.12.2026 11:18:04           1035 Сведения         Send EAPOL
+10.12.2026 11:18:04           7001 Сведения         Power Save Information
+10.12.2026 11:18:04           1030 Сведения         Connect Info
+10.12.2026 11:18:04           1031 Сведения         Auth Timeout
+10.12.2026 11:18:03           1036 Сведения         BSS RLM Info
+10.12.2026 11:18:03           1061 Сведения         Roam Info
+10.12.2026 11:18:03           1033 Сведения         DisAssoc
+10.12.2026 11:18:03           1060 Сведения         Roam Needed
+10.12.2026 11:17:56           1060 Сведения         Roam Needed
+10.12.2026 11:17:33           7501 Сведения         Country Info
+10.12.2026 11:14:28           1035 Сведения         Send EAPOL
+10.12.2026 11:14:28           1035 Сведения         Send EAPOL
+10.12.2026 11:14:28           7001 Сведения         Power Save Information
+
+PS C:\Windows\System32> "===== Q14 ====="
+===== Q14 =====
+PS C:\Windows\System32> Get-Date | Get-Member -Name Add*
+
+   TypeName: System.DateTime
+
+Name            MemberType Definition
+----            ---------- ----------
+Add             Method     datetime Add(timespan value)
+AddDays         Method     datetime AddDays(double value)
+AddHours        Method     datetime AddHours(double value)
+AddMicroseconds Method     datetime AddMicroseconds(double value)
+AddMilliseconds Method     datetime AddMilliseconds(double value)
+AddMinutes      Method     datetime AddMinutes(double value)
+AddMonths       Method     datetime AddMonths(int months)
+AddSeconds      Method     datetime AddSeconds(double value)
+AddTicks        Method     datetime AddTicks(long value)
+AddYears        Method     datetime AddYears(int value)
+
+PS C:\Windows\System32> (Get-Date).GetType().FullName
+System.DateTime
+PS C:\Windows\System32> (Get-Date).AddDays(30)
+
+9 января 2027 г. 11:38:35
+
+PS C:\Windows\System32> "===== Q15 ====="
+===== Q15 =====
+PS C:\Windows\System32> Get-Help about_CommonParameters | Select-String 'WhatIf' -Context 0,3 | Select-Object -First 3
+
+>
+
+ABOUT_COMMONPARAMETERS
+
+
+Short description
+
+Describes the parameters that can be used with any cmdlet.
+
+
+Long description
+
+The common parameters are a set of cmdlet parameters that you can use with
+any cmdlet. They're implemented by PowerShell, not by the cmdlet developer,
+and they're automatically available to any cmdlet.
+
+You can use the common parameters with any cmdlet, but they might not have
+an effect on all cmdlets. For example, if a cmdlet doesn't generate any
+verbose output, using the Verbose common parameter has no effect.
+
+The common parameters are also available on advanced functions that use the
+CmdletBinding attribute or the Parameter attribute. When you use these
+attributes, PowerShell automatically adds the Common Parameters. You can't
+create any parameters that use the same names as the Common Parameters.
+
+Several common parameters override system defaults or preferences that you
+set using the PowerShell preference variables. Unlike the preference
+variables, the common parameters affect only the commands in which they're
+used.
+
+For more information, see about_Preference_Variables.
+
+The following list displays the common parameters. Their aliases are listed
+in parentheses.
+
+-   Debug (db)
+-   ErrorAction (ea)
+-   ErrorVariable (ev)
+-   InformationAction (infa)
+-   InformationVariable (iv)
+-   OutVariable (ov)
+-   OutBuffer (ob)
+-   PipelineVariable (pv)
+-   ProgressAction (proga)
+-   Verbose (vb)
+-   WarningAction (wa)
+-   WarningVariable (wv)
+
+The ACTION parameters are ActionPreference type values. ActionPreference is
+an enumeration with the following values:
+
+  Name               Value
+  ------------------ -------
+  Break              6
+  Suspend            5
+  Ignore             4
+  Inquire            3
+  Continue           2
+  Stop               1
+  SilentlyContinue   0
+
+You may use the name or the value with the parameter.
+
+In addition to the common parameters, many cmdlets offer risk mitigation
+parameters. Cmdlets that involve risk to the system or to user data usually
+offer these parameters.
+
+The risk mitigation parameters are:
+
+-   WhatIf (wi)
+-   Confirm (cf)
+
+
+Common parameters
+
+-Debug
+
+Displays programmer-level detail about the operation done by the command.
+This parameter works only when the command generates a debugging message.
+For example, this parameter works when a command contains the Write-Debug
+cmdlet.
+
+    Type: SwitchParameter
+    Aliases: db
+    Required: False
+    Position: Named
+    Default value: False
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+By default, debugging messages aren't displayed because the value of the
+$DebugPreference variable is SilentlyContinue.
+
+The Debug parameter overrides the value of the $DebugPreference variable
+for the current command, setting the value of $DebugPreference to Continue.
+
+-Debug:$true has the same effect as -Debug. Use -Debug:$false to suppress
+the display of debugging messages when $DebugPreference isn't
+SilentlyContinue, which is the default.
+
+-ErrorAction
+
+Determines how the cmdlet responds to a non-terminating error from the
+command. This parameter overrides the value of the $ErrorActionPreference
+variable for non-terminating errors generated by the command or the
+Write-Error cmdlet.
+
+    Type: ActionPreference
+    Aliases: ea
+    Accepted values: Break, Suspend, Ignore, Inquire, Continue, Stop, SilentlyContinue
+    Required: False
+    Position: Named
+    Default value: Depends on preference variable
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+The ErrorAction parameter overrides the value of the $ErrorActionPreference
+variable for the current command. Because the default value of the
+$ErrorActionPreference variable is Continue, error messages are displayed
+and execution continues unless you use the ErrorAction parameter.
+
+The -ErrorAction parameter doesn't prevent statement-terminating errors
+(such as missing data, parameters that aren't valid, or insufficient
+permissions) from stopping the current statement. However, when set to
+Stop, it escalates non-terminating errors to script-terminating errors,
+making them catchable by try/catch. For more information about error
+categories, see about_Error_Handling.
+
+-   Break Enters the debugger when an error occurs or an exception is
+    raised.
+-   Continue displays the error message and continues executing the
+    command. Continue is the default.
+-   Ignore suppresses the error message and continues executing the
+    command. Unlike SilentlyContinue, Ignore doesn't add the
+    non-terminating error to the $Error automatic variable. The Ignore
+    value is introduced in PowerShell 3.0.
+-   Inquire displays the error message and prompts you for confirmation
+    before continuing execution. This value is rarely used.
+-   SilentlyContinue suppresses the error message and continues executing
+    the command.
+-   Stop displays the error message and stops executing the command. The
+    Stop value escalates the non-terminating error to a terminating error
+    by generating an ActionPreferenceStopException. The error can then be
+    caught by a try/catch block or trap statement.
+-   Suspend is only available for workflows which aren't supported in
+    PowerShell 6 and beyond.
+
+  [!NOTE] The ErrorAction parameter overrides, but doesn't replace the
+  value of the $ErrorActionPreference variable when the parameter is used
+  in a command to run a script or function.
+
+-ErrorVariable
+
+Error records are automatically store in the $Error automatic variable. For
+more information, see about_Automatic_Variables.
+
+When you use the ErrorVariable parameter on a command, PowerShell also
+stores the error records emitted by the command in the variable specified
+by the parameter.
+
+    Type: String
+    Aliases: ev
+    Required: False
+    Position: Named
+    Default value: None
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+By default, new error messages overwrite error messages that are already
+stored in the variable. To append the error message to the variable
+content, put a plus sign (+) before the variable name.
+
+For example, the following command creates the $a variable and then stores
+any errors in it:
+
+    Get-Process -Id 6 -ErrorVariable a
+
+The following command adds any error messages to the $a variable:
+
+    Get-Process -Id 2 -ErrorVariable +a
+
+The following command displays the contents of $a:
+
+    $a
+
+You can use this parameter to create a variable that contains only error
+messages from specific commands and doesn't affect the behavior of the
+$Error automatic variable. The $Error automatic variable contains error
+messages from all the commands in the session. You can use array notation,
+such as $a[0] or $Error[1,2] to refer to specific errors stored in the
+variables.
+
+  [!NOTE] The custom error variable contains all errors generated by the
+  command, including errors from calls to nested functions or scripts.
+
+-InformationAction
+
+Introduced in PowerShell 5.0. Within the command or script in which it's
+used, the InformationAction common parameter overrides the value of the
+$InformationPreference preference variable, which by default is set to
+SilentlyContinue. When you use Write-Information in a script with
+InformationAction, Write-Information values are shown depending on the
+value of the InformationAction parameter. For more information about
+$InformationPreference, see about_Preference_Variables.
+
+    Type: ActionPreference
+    Aliases: infa
+    Accepted values: Break, Suspend, Ignore, Inquire, Continue, Stop, SilentlyContinue
+    Required: False
+    Position: Named
+    Default value: Depends on preference variable
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+-   Break Enters the debugger at an occurrence of the Write-Information
+    command.
+-   Stop stops a command or script at an occurrence of the
+    Write-Information command.
+-   Ignore suppresses the informational message and continues running the
+    command. Unlike SilentlyContinue, Ignore completely forgets the
+    informational message; it doesn't add the informational message to the
+    information stream.
+-   Inquire displays the informational message that you specify in a
+    Write-Information command, then asks whether you want to continue.
+-   Continue displays the informational message, and continues running.
+-   Suspend isn't supported on PowerShell 6 and higher as it is only
+    available for workflows.
+-   SilentlyContinue no effect as the informational message aren't
+    (Default) displayed, and the script continues without interruption.
+
+  [!NOTE] The InformationAction parameter overrides, but doesn't replace
+  the value of the $InformationAction preference variable when the
+  parameter is used in a command to run a script or function.
+
+-InformationVariable
+
+Introduced in PowerShell 5.0. When you use the InformationVariable common
+parameter, information records are stored in the variable specified by the
+parameter. And PowerShell cmdlet can write information records to the
+Information stream. You can also use the Write-Information cmdlet to write
+information records.
+
+Information records are displayed as messages in the console by default.
+You can control the display of information record by using the
+InformationAction common parameter. You can also change the behavior using
+the $InformationPreference preference variable. For more information about
+$InformationPreference, see about_Preference_Variables.
+
+  [!NOTE] The information variable contains all information messages
+  generated by the command, including information messages from calls to
+  nested functions or scripts.
+
+    Type: String
+    Aliases: iv
+    Required: False
+    Position: Named
+    Default value: None
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+By default, new information record overwrite values that are already stored
+in the variable. To append the error message to the variable content, put a
+plus sign (+) before the variable name.
+
+-OutBuffer
+
+Determines the number of objects to accumulate in a buffer before any
+objects are sent through the pipeline. If you omit this parameter, objects
+are sent as they're generated.
+
+    Type: Int32
+    Aliases: ob
+    Required: False
+    Position: Named
+    Default value: None
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+This resource management parameter is designed for advanced users. When you
+use this parameter, PowerShell sends data to the next cmdlet in batches of
+OutBuffer + 1.
+
+The following example alternates displays between to ForEach-Object process
+blocks that use the Write-Host cmdlet. The display alternates in batches of
+2 or OutBuffer + 1.
+
+    1..4 | ForEach-Object {
+            Write-Host "$($_): First"; $_
+          } -OutBuffer 1 | ForEach-Object {
+                            Write-Host "$($_): Second" }
+
+    1: First
+    2: First
+    1: Second
+    2: Second
+    3: First
+    4: First
+    3: Second
+    4: Second
+
+-OutVariable
+
+Stores output objects from the command in the specified variable in
+addition to sending the output along the pipeline.
+
+    Type: String
+    Aliases: ov
+    Required: False
+    Position: Named
+    Default value: None
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+To add the output to the variable, instead of replacing any output that
+might already be stored there, type a plus sign (+) before the variable
+name.
+
+For example, the following command creates the $out variable and stores the
+process object in it:
+
+    Get-Process powershell -OutVariable out
+
+The following command adds the process object to the $out variable:
+
+    Get-Process iexplore -OutVariable +out
+
+The following command displays the contents of the $out variable:
+
+    $out
+
+  [!NOTE] The variable created by the OutVariable parameter is a
+  [System.Collections.ArrayList].
+
+-PipelineVariable
+
+PipelineVariable allows access to the most recent value passed into the
+next pipeline segment by the command that uses this parameter. Any command
+in the pipeline can access the value using the named PipelineVariable. The
+value is assigned to the variable when it's passed into the next pipeline
+segment. This makes the PipelineVariable easier to use than a specific
+temporary variable, which might need to be assigned in multiple locations.
+
+Unlike $_ or $PSItem, using a PipelineVariable allows any pipeline command
+to access pipeline values passed (and saved) by commands other than the
+immediately preceding command. Pipeline commands can access the last value
+piped from while processing the next item passing through the pipeline.
+This allows a command to _feed back_ its output to a previous command (or
+itself).
+
+  [!NOTE] Advanced functions can have up to three scriptblocks: begin,
+  process, and end. When using the PipelineVariable parameter with advanced
+  functions, only values from the first defined scriptblock are assigned to
+  the variable as the function runs. For more information, see Advanced
+  functions. PowerShell 7.2 corrects this behavior.
+
+    Type: String
+    Aliases: pv
+    Required: False
+    Position: Named
+    Default value: None
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+Valid values are strings, the same as for any variable names.
+
+  [!CAUTION] The PipelineVariable is scoped to the pipeline in which it's
+  invoked. Variables outside the pipeline, which use same name, are cleared
+  before the pipeline is executed. The PipelineVariable goes out of scope
+  when the pipeline terminates. If multiple commands within the pipeline
+  specify the same PipelineVariable then there is only one shared variable.
+  That variable is updated with the most recent piped output from the
+  command that specifies the variable.
+
+  Some _blocking_ commands collect all the pipeline items before producing
+  any output, for example Sort-Object or Select-Object -Last. Any
+  PipelineVariable assigned in a command before such a blocking command
+  always contains the final piped item from the preceding command when used
+  in a command after the blocking command.
+
+The following example illustrates how the PipelineVariable works. In this
+example, five numbers are piped into the first ForEach-Object command. Each
+item in the pipeline is stored in the pipeline variable named $Temp.
+
+The Process block of the first ForEach-Object command pipes the pipeline
+item into the downstream ForEach-Object command. The state of the variables
+is displayed in each step.
+
+    # Create a variable named $Temp
+    $Temp = 8
+    Get-Variable Temp | Format-Table
+
+    $InformationPreference = 'Continue'
+    Write-Information '-------------------------------------------------'
+    111,222,333,444,555 | ForEach-Object -PipelineVariable Temp -Begin {
+
+      # Note that the newly create $Temp variable doesn't contain the value 8
+      # assigned before the pipeline started and that $PSItem is empty in
+      # the Begin block.
+      Write-Information "Upstream (Begin):   PSItem = '$PSItem', Temp = '$Temp'"
+
+    } -Process {
+
+      Write-Information "Upstream (Process): PSItem = '$PSItem', Temp = '$Temp'"
+      return $PSItem
+
+    } | ForEach-Object -Process {
+
+      Write-Information "`tDownstream: PSItem = '$PSItem', Temp = '$Temp'"
+
+    }
+    Write-Information '-------------------------------------------------'
+
+    # The $Temp variable is deleted when the pipeline finishes
+    Get-Variable Temp | Format-Table
+
+    Name                           Value
+    ----                           -----
+    Temp                           8
+
+    -------------------------------------------------
+    Upstream (Begin):   PSItem = '', Temp = ''
+    Upstream (Process): PSItem = '111', Temp = ''
+            Downstream: PSItem = '111', Temp = '111'
+    Upstream (Process): PSItem = '222', Temp = '111'
+            Downstream: PSItem = '222', Temp = '222'
+    Upstream (Process): PSItem = '333', Temp = '222'
+            Downstream: PSItem = '333', Temp = '333'
+    Upstream (Process): PSItem = '444', Temp = '333'
+            Downstream: PSItem = '444', Temp = '444'
+    Upstream (Process): PSItem = '555', Temp = '444'
+            Downstream: PSItem = '555', Temp = '555'
+    -------------------------------------------------
+
+    Name                           Value
+    ----                           -----
+    Temp
+
+  [!CAUTION] There are two known issues with using the PIPELINEVARIABLE
+  parameter in a pipeline that includes CimCmdlets or CDXML cmdlets. In the
+  following examples, Get-Partition is a CDXML function and Get-CimInstance
+  is a CimCmdlet.
+
+ISSUE 1: CDXML functions use [CmdletBinding()], which allows the
+PIPELINEVARIABLE parameter.
+
+    Get-Partition -pv pvar
+
+However, when you use PIPELINEVARIABLE in Windows PowerShell v5.1, you
+receive the following error.
+
+    Get-Partition : Cannot retrieve the dynamic parameters for the cmdlet.
+    Object reference not set to an instance of an object.
+
+    At line:1 char:1
+    + get-partition -PipelineVariable pvar
+    + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        + CategoryInfo          : InvalidArgument: (:) [Get-Partition], ParameterBindingException
+        + FullyQualifiedErrorId : GetDynamicParametersException,Get-Partition
+
+ISSUE 2: When the preceding command is _not_ a CDXML command and the
+downstream contains either command type, the PIPELINEVARIABLE remains as
+the last accumulated object.
+
+    Get-CimInstance Win32_DiskDrive -pv pvar |
+        ForEach-Object {
+            Write-Host "Upstream: Disk $($pvar.Index)"
+            return [pscustomobject]@{ DiskNumber = $_.Index }
+        } | Get-Partition | ForEach-Object {
+            Write-Host "Downstream: Disk $($pvar.Index)"
+        }
+
+Notice that the value of $pvar set to the last object in the pipeline for
+the second ForEach-Object command.
+
+    Upstream: Disk 1
+    Upstream: Disk 2
+    Upstream: Disk 0
+    Downstream: Disk 0
+    Downstream: Disk 0
+    Downstream: Disk 0
+    Downstream: Disk 0
+    Downstream: Disk 0
+    Downstream: Disk 0
+
+-ProgressAction
+
+Determines how PowerShell responds to progress updates generated by a
+script, cmdlet, or provider, such as the progress bars generated by the
+Write-Progress cmdlet. The Write-Progress cmdlet creates progress bars that
+show a command's status. The ProgressAction parameter was added in
+PowerShell 7.4.
+
+The ProgressAction parameter takes one of the ActionPreference enumeration
+values: SilentlyContinue, Stop, Continue, Inquire, Ignore, Suspend, or
+Break.
+
+The valid values are as follows:
+
+-   Break Enters the debugger at an occurrence of the Write-Progress
+    command.
+-   Stop: Doesn't display the progress bar. Instead, it displays an error
+    message and stops executing.
+-   Inquire: Doesn't display the progress bar. Prompts for permission to
+    continue. If you reply with Y or A, it displays the progress bar.
+-   Continue: (Default) Displays the progress bar and continues with
+    execution.
+-   SilentlyContinue: Executes the command, but doesn't display the
+    progress bar.
+
+    Type: ActionPreference
+    Aliases: proga
+    Accepted values: Break, Suspend, Ignore, Inquire, Continue, Stop, SilentlyContinue
+    Required: False
+    Position: Named
+    Default value: Depends on preference variable
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+-Verbose
+
+Displays detailed information about the operation done by the command. This
+information resembles the information in a trace or in a transaction log.
+This parameter works only when the command generates a verbose message. For
+example, this parameter works when a command contains the Write-Verbose
+cmdlet.
+
+    Type: SwitchParameter
+    Aliases: vb
+    Required: False
+    Position: Named
+    Default value: False
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+The Verbose parameter overrides the value of the $VerbosePreference
+variable for the current command. Because the default value of the
+$VerbosePreference variable is SilentlyContinue, verbose messages aren't
+displayed by default.
+
+-   -Verbose:$true has the same effect as -Verbose
+-   -Verbose:$false suppresses the display of verbose messages. Use this
+    parameter when the value of $VerbosePreference isn't SilentlyContinue
+    (the default).
+
+-WarningAction
+
+Determines how the cmdlet responds to a warning from the command. Continue
+is the default value. This parameter works only when the command generates
+a warning message. For example, this parameter works when a command
+contains the Write-Warning cmdlet.
+
+    Type: ActionPreference
+    Aliases: wa
+    Accepted values: Break, Suspend, Ignore, Inquire, Continue, Stop, SilentlyContinue
+    Required: False
+    Position: Named
+    Default value: Depends on preference variable
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+The WarningAction parameter overrides the value of the $WarningPreference
+variable for the current command. Because the default value of the
+$WarningPreference variable is Continue, warnings are displayed and
+execution continues unless you use the WarningAction parameter.
+
+-   Break enters the debugger when a warning occurs.
+-   Continue displays the warning messages and continues executing the
+    command. Continue is the default.
+-   Inquire displays the warning message and prompts you for confirmation
+    before continuing execution. This value is rarely used.
+-   SilentlyContinue suppresses the warning message and continues executing
+    the command.
+-   Stop displays the warning message and stops executing the command.
+
+  [!NOTE] The WarningAction parameter overrides, but doesn't replace the
+  value of the $WarningAction preference variable when the parameter is
+  used in a command to run a script or function.
+
+-WarningVariable
+
+Stores warning records about the command in the specified variable.
+
+    Type: String
+    Aliases: wv
+    Required: False
+    Position: Named
+    Default value: None
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+All generated warnings are saved in the variable even if the warnings
+aren't displayed to the user.
+
+To append the warnings to the variable content, instead of replacing any
+warnings that might already be stored there, type a plus sign (+) before
+the variable name.
+
+For example, the following command creates the $a variable and then stores
+any warnings in it:
+
+    Get-Process -Id 6 -WarningVariable a
+
+The following command adds any warnings to the $a variable:
+
+    Get-Process -Id 2 -WarningVariable +a
+
+The following command displays the contents of $a:
+
+    $a
+
+You can use this parameter to create a variable that contains only warnings
+from specific commands. You can use array notation, such as $a[0] or
+$warning[1,2] to refer to specific warnings stored in the variable.
+
+  [!NOTE] The warning variable contains all warnings generated by the
+  command, including warnings from calls to nested functions or scripts.
+
+
+Risk management parameters
+
+-WhatIf
+
+Displays a message that describes the effect of the command, instead of
+executing the command.
+
+    Type: SwitchParameter
+    Aliases: wi
+    Required: False
+    Position: Named
+    Default value: False
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+The WhatIf parameter overrides the value of the $WhatIfPreference variable
+for the current command. Because the default value of the $WhatIfPreference
+variable is 0 (disabled), WhatIf behavior isn't done without the WhatIf
+parameter. For more information, see about_Preference_Variables.
+
+-   $true has the same effect as -WhatIf.
+-   $false suppresses the automatic WhatIf behavior that results when the
+    value of the $WhatIfPreference variable is 1.
+
+For example, the following command uses the -WhatIf parameter in a
+Remove-Item command:
+
+    Remove-Item Date.csv -WhatIf
+
+Instead of removing the item, PowerShell lists the operations it would do
+and the items that would be affected. This command produces the following
+output:
+
+    What if: Performing operation "Remove File" on
+    Target "C:\ps-test\date.csv".
+
+-Confirm
+
+Prompts you for confirmation before executing the command.
+
+    Type: SwitchParameter
+    Aliases: cf
+    Required: False
+    Position: Named
+    Default value: Depends on preference variable
+    Accept pipeline input: False
+    Accept wildcard characters: False
+
+The Confirm parameter works with the value of the $ConfirmPreference
+variable for the current command. When you use the parameter, the value is
+true. For more information, see about_Preference_Variables.
+
+-   -Confirm:$true has the same effect as -Confirm.
+-   -Confirm:$false suppresses automatic confirmation, which occurs when
+    the value of $ConfirmPreference is less than or equal to the estimated
+    risk of the cmdlet.
+
+For example, the following command uses the -Confirm parameter with a
+Remove-Item command. Before removing the item, PowerShell lists the
+operations it would do and the items that would be affected, and asks for
+approval.
+
+    PS C:\ps-test> Remove-Item tmp*.txt -Confirm
+
+    Confirm
+    Are you sure you want to perform this action?
+    Performing operation "Remove File" on Target " C:\ps-test\tmp1.txt
+    [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend
+    [?] Help (default is "Y"):
+
+The Confirm response options are as follows:
+
+  Response         Result
+  ---------------- -----------------------------------------------------
+  Yes (Y)          Perform the action.
+  Yes to All (A)   Perform all actions and suppress subsequent Confirm
+                   queries for this command.
+  No (N):          Don't perform the action.
+  No to All (L):   Don't perform any actions and suppress subsequent
+                   Confirm queries for this command.
+  Suspend (S):     Pause the command and create a temporary session.
+  Help (?)         Display help for these options.
+
+The Suspend option places the command on hold and creates a temporary
+nested session in which you can work until you're ready to choose a Confirm
+option. The command prompt for the nested session has two greater-than
+signs (>>) to indicate that it's a child operation of the original parent
+command. You can run commands and scripts in the nested session. To end the
+nested session and return to the Confirm options for the original command,
+type "exit".
+
+In the following example, the Suspend option (S) is used to halt a command
+temporarily while the user checks the help for a command parameter. After
+obtaining the needed information, the user types "exit" to end the nested
+prompt and then selects the Yes (y) response to the Confirm query.
+
+    PS C:\ps-test> New-Item -ItemType File -Name Test.txt -Confirm
+
+    Confirm
+    Are you sure you want to perform this action?
+
+    Performing operation "Create File" on Target "Destination:
+    C:\ps-test\test.txt".
+    [Y] Yes [A] Yes to All [N] No [L] No to All [S] Suspend [?] Help (default
+    is "Y"): s
+
+    PS C:\ps-test> Get-Help New-Item -Parameter ItemType
+
+    -ItemType <string>
+    Specifies the provider-specified type of the new item.
+
+    Required?                    false
+    Position?                    named
+    Default value
+    Accept pipeline input?       true (ByPropertyName)
+    Accept wildcard characters?  false
+
+    PS C:\ps-test> exit
+
+    Confirm
+    Are you sure you want to perform this action?
+    Performing operation "Create File" on Target "Destination: C:\ps-test\test
+    .txt".
+    [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (defau
+    lt is "Y"): y
+
+    Directory: C:\ps-test
+
+    Mode                LastWriteTime     Length Name
+    ----                -------------     ------ ----
+    -a---         8/27/2010   2:41 PM          0 test.txt
+
+
+See also
+
+-   Everything you wanted to know about ShouldProcess
+-   about_Preference_Variables
+-   about_Error_Handling
+-   Write-Debug
+-   Write-Error
+-   Write-Verbose
+-   Write-Warning
+
+
+PS C:\Windows\System32> Get-Help Stop-Service -Parameter WhatIf
+
+-WhatIf [<System.Management.Automation.SwitchParameter>]
+    Shows what would happen if the cmdlet runs. The cmdlet is not run.
+
+    Обязательно?                    false
+    Позиция?                    Named
+    Значение по умолчанию
+    Принимать входные данные конвейера?       false
+    Псевдонимы                      none
+    Принимать подстановочные знаки?  false
+
+
+
+PS C:\Windows\System32> Stop-Service -Name Spooler -WhatIf
+Что если: Выполнение операции "Stop-Service" для целевого объекта "Диспетчер печати (Spooler)".
+PS C:\Windows\System32> Stop-Transcript
+**********************
+Завершение расшифровки PowerShell
+Время окончания: 20261210113840
+**********************

@@ -23,7 +23,7 @@
 | 6 | Live processes and memory pressure | [labs/lab06-processes](labs/lab06-processes) | Done |
 | 7 | CLI dojo | [labs/lab07-cli-dojo](labs/lab07-cli-dojo) | Done |
 | 8 | Bandit and your first bash script | [labs/lab08-bandit](labs/lab08-bandit) | Done |
-| 9 | Help-system scavenger hunt | [labs/lab09-powershell-help](labs/lab09-powershell-help) | |
+| 9 | Help-system scavenger hunt | [labs/lab09-powershell-help](labs/lab09-powershell-help) | Done |
 | 10 | The fleet report | [labs/lab10-pipeline](labs/lab10-pipeline) | |
 | 11 | One tool, two shells | [labs/lab11-two-shells](labs/lab11-two-shells) | |
 | 12 | Onboarding, twice | [labs/lab12-identity](labs/lab12-identity) | |
@@ -54,5 +54,6 @@ Week 10 — `Process Explorer` : [tools/____.md](tools/)
 | labs/lab06-processes | Claude AI | Lab 6 — step-by-step guidance, choosing a process present on both guests, README drafted from my own screenshots and outputs |
 | labs\lab07-cli-dojo | Claude AI | Lab 7 — commands for the challenges, troubleshooting, README drafted from my own output file |
 | labs\lab08-bandit | Claude AI | Lab 8 — explanations and commands for Bandit levels, bash.sh structure, troubleshooting, README drafted from my own runs and evidence |
+|labs\lab09-powershell-help | Claude AI | Lab 9 — clarified and polished my README  |
 > Declaring this costs nothing. Not declaring it, when it comes up at the
 > defence, costs the assignment.

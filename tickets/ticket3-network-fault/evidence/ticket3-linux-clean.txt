@@ -1,0 +1,178 @@
+Script started on 2026-12-12 15:18:04+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+studentk@lab01:~$ ip addr
+
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: ens33: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 00:0c:29:76:90:5a brd ff:ff:ff:ff:ff:ff
+    altname enp2s1
+    altname enx000c2976905a
+    inet 192.168.174.131/24 metric 100 brd 192.168.174.255 scope global dynamic ens33
+       valid_lft 1686sec preferred_lft 1686sec
+    inet6 fe80::20c:29ff:fe76:905a/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+studentk@lab01:~$ ip route
+
+default via 192.168.174.2 dev ens33 proto dhcp src 192.168.174.131 metric 100 
+192.168.174.0/24 dev ens33 proto kernel scope link src 192.168.174.131 metric 100 
+192.168.174.2 dev ens33 proto dhcp scope link src 192.168.174.131 metric 100 
+studentk@lab01:~$ 
+ping -c 3 192.168.174.2
+
+PING 192.168.174.2 (192.168.174.2) 56(84) bytes of data.
+64 bytes from 192.168.174.2: icmp_seq=1 ttl=128 time=1.50 ms
+64 bytes from 192.168.174.2: icmp_seq=2 ttl=128 time=0.533 ms
+64 bytes from 192.168.174.2: icmp_seq=3 ttl=128 time=0.304 ms
+
+--- 192.168.174.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2045ms
+rtt min/avg/max/mdev = 0.304/0.779/1.501/0.518 ms
+studentk@lab01:~$ ping -c 3 8.8.8.8
+
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=83.7 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=82.7 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=128 time=87.7 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 82.685/84.690/87.673/2.150 ms
+studentk@lab01:~$ 
+ping -c 3 google.com
+
+ping: google.com: Temporary failure in name resolution
+studentk@lab01:~$ 
+cat /etc/resolv.conf
+
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+studentk@lab01:~$ resolvectl status
+
+
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (ens33)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 10.99.99.99
+       DNS Servers: 10.99.99.99
+     Default Route: yes
+
+studentk@lab01:~$ 
+ping -c 2 10.99.99.99
+
+PING 10.99.99.99 (10.99.99.99) 56(84) bytes of data.
+
+--- 10.99.99.99 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1041ms
+
+studentk@lab01:~$ 
+ls -la /etc/netplan/
+
+total 16
+drwxr-xr-x   2 root root 4096 Dec 11 17:39 .
+drwxr-xr-x 110 root root 4096 Oct 25 20:15 ..
+-rw-------   1 root root  207 Oct 17 20:46 00-installer-config.yaml
+-rw-------   1 root root  190 Dec 12 15:16 60-office.yaml
+studentk@lab01:~$ 
+sudo cat /etc/netplan/60-office.yaml
+
+[sudo: authenticate] Password: **************              
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: **************              
+network:
+  version: 2
+  ethernets:
+    ens33:
+      dhcp4-overrides:
+        use-dns: false
+      dhcp6-overrides:
+        use-dns: false
+      nameservers:
+        addresses: [10.99.99.99]
+studentk@lab01:~$ 
+
+
+
+
+studentk@lab01:~$ sudo rm /etc/netplan/60-office.yaml
+
+sudo netplan apply
+
+resolvectl status
+
+
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (ens33)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+       DNS Servers: 192.168.174.2
+     Default Route: yes
+
+studentk@lab01:~$ 
+ping -c 3 google.com
+
+PING google.com (142.251.20.102) 56(84) bytes of data.
+64 bytes from bx-in-f102.1e100.net (142.251.20.102): icmp_seq=1 ttl=128 time=83.3 ms
+64 bytes from bx-in-f102.1e100.net (142.251.20.102): icmp_seq=2 ttl=128 time=84.2 ms
+64 bytes from bx-in-f102.1e100.net (142.251.20.102): icmp_seq=3 ttl=128 time=82.5 ms
+
+--- google.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 82.477/83.319/84.206/0.706 ms
+studentk@lab01:~$ exit
+
+exit
+
+Script done on 2026-12-12 15:54:14+00:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-12-12 15:59:42+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+studentk@lab01:~$ 
+resolvectl status | grep "DNS Servers"
+
+       DNS Servers: 192.168.174.2
+studentk@lab01:~$ 
+ping -c 3 google.com
+
+PING google.com (142.251.20.100) 56(84) bytes of data.
+64 bytes from bx-in-f100.1e100.net (142.251.20.100): icmp_seq=1 ttl=128 time=76.6 ms
+64 bytes from bx-in-f100.1e100.net (142.251.20.100): icmp_seq=2 ttl=128 time=77.2 ms
+64 bytes from bx-in-f100.1e100.net (142.251.20.100): icmp_seq=3 ttl=128 time=76.1 ms
+
+--- google.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 76.099/76.631/77.232/0.465 ms
+studentk@lab01:~$ exit
+
+exit
+
+Script done on 2026-12-12 16:00:10+00:00 [COMMAND_EXIT_CODE="0"]

@@ -1,0 +1,114 @@
+**********************
+Начало расшифровки PowerShell
+Время начала: 20261217111840
+Имя пользователя: AZG14\kadik
+Пользователь, от имени которого выполняется запуск: AZG14\kadik
+Имя конфигурации: 
+Компьютер: AZG14 (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe
+Идентификатор процесса: 13688
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Расшифровка начата, выходной файл — .\evidence\step2-diagnosis.txt
+PS C:\GG\OSA github\labs\lab10-pipeline> $s = Import-Csv .\input\staff.csv
+PS C:\GG\OSA github\labs\lab10-pipeline> $s | Measure-Object 
+
+Count             : 25
+Average           : 
+Sum               : 
+Maximum           : 
+Minimum           : 
+StandardDeviation : 
+Property          : 
+
+PS C:\GG\OSA github\labs\lab10-pipeline> $s | Group-Object EmployeeId | Where-Object Count -gt 1 | Select-Object Count, Name
+
+Count Name
+----- ----
+    2 E1007
+    2 E1015
+
+PS C:\GG\OSA github\labs\lab10-pipeline> $s | Group-Object Department -CaseSensitive | Select-Object Count, @{n='Value';e={"[$($_.Name)]"}}
+
+Count Value
+----- -----
+    1 []
+    2 [FIN]
+    3 [Finance]
+    1 [finance ]
+    2 [HR]
+    1 [Human Resources]
+    1 [I.T.]
+    1 [Information Technology]
+    1 [it]
+    4 [IT]
+    3 [Logistics]
+    4 [Sales]
+    1 [sales ]
+
+PS C:\GG\OSA github\labs\lab10-pipeline> $s | Where-Object { -not $_.EmployeeId -or -not $_.FullName -or -not $_.Department -or -not $_.HireDate -or -not $_.Hostname } | Select-Object EmployeeId, FullName, Department, Hostname, HireDate 
+
+EmployeeId : E1014
+FullName   : Bauyrzhan Tokayev
+Department : Logistics
+Hostname   : 
+HireDate   : 2023-01-09
+
+EmployeeId : 
+FullName   : Arman Dzhaksybekov
+Department : Sales
+Hostname   : ALM-SAL-04
+HireDate   : 2022-07-01
+
+EmployeeId : E1017
+FullName   : Leila Suleimenova
+Department : 
+Hostname   : ALM-FIN-04
+HireDate   : 2021-03-15
+
+PS C:\GG\OSA github\labs\lab10-pipeline> $s | Where-Object { $d = [datetime]::MinValue; -not [datetime]::TryParseExact($_.HireDate, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture, 'None', [ref]$d) } | Select-Object EmployeeId, HireDate 
+
+EmployeeId HireDate
+---------- --------
+E1003      15.03.2020
+E1009      01.07.2021
+E1011      03/04/2023
+E1018      2023-02-30
+E1020      22.11.2019
+
+PS C:\GG\OSA github\labs\lab10-pipeline> $s | Where-Object { $_.Email -cne $_.Email.ToLower() } | Select-Object EmployeeId, Email
+
+EmployeeId Email
+---------- -----
+E1009      A.Tulegenova@INNOTECH.KZ
+
+PS C:\GG\OSA github\labs\lab10-pipeline> $s | Where-Object { $_.FullName -ne $_.FullName.Trim() -or $_.Department -ne $_.Department.Trim() } | Select-Object EmployeeId, @{n='FullName';e={"[$($_.FullName)]"}}, @{n='Department';e={"[$($_.Department)]"}} 
+
+EmployeeId FullName               Department
+---------- --------               ----------
+E1006      [Askar Omarov]         [finance ]
+E1011      [Kamila Ismailova]     [sales ]
+E1015      [zarina kenzhebekova ] [IT]
+
+PS C:\GG\OSA github\labs\lab10-pipeline> $inv = Import-Csv .\input\inventory.csv
+PS C:\GG\OSA github\labs\lab10-pipeline> $s.Hostname | Where-Object { $_ -and $_ -notin $inv.Hostname }
+AZG14
+ALM-SAL-04
+ALM-FIN-05
+ALM-HR-03
+PS C:\GG\OSA github\labs\lab10-pipeline> $inv.Hostname | Where-Object { $_ -notin $s.Hostname }
+ALM-OLD-07
+ALM-MTG-01
+PS C:\GG\OSA github\labs\lab10-pipeline> Stop-Transcript
+**********************
+Завершение расшифровки PowerShell
+Время окончания: 20261217112000
+**********************

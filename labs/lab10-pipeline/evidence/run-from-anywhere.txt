@@ -1,0 +1,47 @@
+**********************
+Начало расшифровки PowerShell
+Время начала: 20261217114035
+Имя пользователя: AZG14\kadik
+Пользователь, от имени которого выполняется запуск: AZG14\kadik
+Имя конфигурации: 
+Компьютер: AZG14 (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe
+Идентификатор процесса: 13688
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Расшифровка начата, выходной файл — C:\GG\OSA github\labs\lab10-pipeline\evidence\run-from-anywhere.txt
+PS C:\Users\kadik> cd $HOME
+PS C:\Users\kadik> & 'C:\GG\OSA github\labs\lab10-pipeline\scripts\Get-FleetReport.ps1'
+
+Live machine     : AZG14 | Майкрософт Windows 11 Домашняя 10.0.26300 | 31.1 GB RAM | 515.4 GB free | up 3.6 d
+Rows in          : 25
+Duplicates       : 2
+Flagged          : 6
+OK               : 17
+Check            : 17 + 6 + 2 = 25
+Needs attention  : 7 machine(s)
+No owner         : 2 machine(s)
+Written          : C:\GG\OSA github\labs\lab10-pipeline\output\fleet-clean.csv
+                   C:\GG\OSA github\labs\lab10-pipeline\output\fleet-report.html
+PS C:\Users\kadik> Get-ChildItem 'C:\GG\OSA github\labs\lab10-pipeline\output'
+
+    Каталог: C:\GG\OSA github\labs\lab10-pipeline\output
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---          17.12.2026    11:40           3358 fleet-clean.csv
+-a---          17.12.2026    11:40          10918 fleet-report.html
+
+PS C:\Users\kadik> Stop-Transcript
+**********************
+Завершение расшифровки PowerShell
+Время окончания: 20261217114052
+**********************

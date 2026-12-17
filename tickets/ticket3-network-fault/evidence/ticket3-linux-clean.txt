@@ -1,5 +1,5 @@
 Script started on 2026-12-12 15:18:04+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
-studentk@lab01:~$ ip addr
+studentk@lab01:~$ ip addr
 
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -15,7 +15,7 @@ studentk@lab01:~$ ip addr
        valid_lft 1686sec preferred_lft 1686sec
     inet6 fe80::20c:29ff:fe76:905a/64 scope link proto kernel_ll 
        valid_lft forever preferred_lft forever
-studentk@lab01:~$ ip route
+studentk@lab01:~$ ip route
 
 default via 192.168.174.2 dev ens33 proto dhcp src 192.168.174.131 metric 100 
 192.168.174.0/24 dev ens33 proto kernel scope link src 192.168.174.131 metric 100 
@@ -31,7 +31,7 @@ PING 192.168.174.2 (192.168.174.2) 56(84) bytes of data.
 --- 192.168.174.2 ping statistics ---
 3 packets transmitted, 3 received, 0% packet loss, time 2045ms
 rtt min/avg/max/mdev = 0.304/0.779/1.501/0.518 ms
-studentk@lab01:~$ ping -c 3 8.8.8.8
+studentk@lab01:~$ ping -c 3 8.8.8.8
 
 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
 64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=83.7 ms
@@ -71,7 +71,7 @@ cat /etc/resolv.conf
 nameserver 127.0.0.53
 options edns0 trust-ad
 search .
-studentk@lab01:~$ resolvectl status
+studentk@lab01:~$ resolvectl status
 
 
 Global
@@ -104,9 +104,9 @@ drwxr-xr-x 110 root root 4096 Oct 25 20:15 ..
 studentk@lab01:~$ 
 sudo cat /etc/netplan/60-office.yaml
 
-[sudo: authenticate] Password: **************              
+[sudo: authenticate] Password: **************              
 sudo: Authentication failed, try again.
-[sudo: authenticate] Password: **************              
+[sudo: authenticate] Password: **************              
 network:
   version: 2
   ethernets:

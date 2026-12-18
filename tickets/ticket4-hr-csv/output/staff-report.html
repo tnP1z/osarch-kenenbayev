@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Staff report</title>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; margin: 2em; color: #222; max-width: 1200px; }
+h1 { margin-bottom: 0; }
+h2 { margin-top: 1.8em; border-bottom: 2px solid #333; padding-bottom: 4px; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+th, td { border: 1px solid #ccc; padding: 4px 8px; font-size: 13px; text-align: left; }
+th { background: #f0f0f0; }
+tr:nth-child(even) td { background: #fafafa; }
+.meta, .note { color: #666; }
+</style>
+</head>
+<body>
+<h1>Staff report</h1>
+<p class='meta'>Source: staff-raw.csv (UTF-8 without BOM, CRLF) &middot; generated 2026-12-18 17:50</p>
+<h2>Summary</h2><table>
+<tr><td>Rows in:</td><td>47</td></tr>
+<tr><td>Duplicates removed:</td><td>5</td></tr>
+<tr><td>Rows flagged (kept, need a look):</td><td>4</td></tr>
+<tr><td>Rows OK:</td><td>38</td></tr>
+<tr><td>Check: OK + flagged + duplicates:</td><td>47</td></tr>
+<tr><td>Names repaired:</td><td>12</td></tr>
+<tr><td>E-mails repaired:</td><td>4</td></tr>
+<tr><td>Departments renamed:</td><td>23</td></tr>
+<tr><td>Dates converted:</td><td>21</td></tr>
+</table>
+<h2>Totals by department</h2><p class='note'>Headcount counts everyone after duplicates are removed, flagged rows included: a flag is about the data, not about whether the person works here.</p><table>
+<colgroup><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Department</th><th>Headcount</th><th>OK</th><th>Flagged</th><th>Salary total</th><th>Salary average</th></tr>
+<tr><td>IT</td><td>11</td><td>10</td><td>1</td><td>6 180 000</td><td>561 818</td></tr>
+<tr><td>Finance</td><td>8</td><td>7</td><td>1</td><td>4 110 000</td><td>513 750</td></tr>
+<tr><td>HR</td><td>7</td><td>7</td><td>0</td><td>2 850 000</td><td>407 143</td></tr>
+<tr><td>Sales</td><td>8</td><td>7</td><td>1</td><td>3 590 000</td><td>448 750</td></tr>
+<tr><td>Operations</td><td>7</td><td>7</td><td>0</td><td>3 220 000</td><td>460 000</td></tr>
+<tr><td>(no department)</td><td>1</td><td>0</td><td>1</td><td>450 000</td><td>450 000</td></tr>
+<tr><td>All</td><td>42</td><td>38</td><td>4</td><td>20 400 000</td><td></td></tr>
+</table>
+<h2>IT - 11 people, salary total 6 180 000</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeID</th><th>FullName</th><th>Position</th><th>Email</th><th>HireDate</th><th>Salary</th><th>Status</th><th>Issue</th></tr>
+<tr><td>1001</td><td>Айгерим Нурланова</td><td>Developer</td><td>a.nurlanova@company.kz</td><td>2021-03-15</td><td>650 000</td><td>OK</td><td></td></tr>
+<tr><td>1026</td><td>Айдос Темірхан</td><td>Backend Developer</td><td>a.temirkhan@company.kz</td><td>2020-12-01</td><td>660 000</td><td>OK</td><td></td></tr>
+<tr><td>1034</td><td>Арайлым Жақсыбек</td><td>Frontend Developer</td><td>a.zhaksybek@company.kz</td><td>2024-06-03</td><td>540 000</td><td>OK</td><td></td></tr>
+<tr><td>1039</td><td>Бекзат Ғазизов</td><td>Developer</td><td></td><td>2023-02-01</td><td>500 000</td><td>FLAGGED</td><td>Email empty</td></tr>
+<tr><td>1003</td><td>Дана Жұмабаева</td><td>QA Engineer</td><td>d.zhumabayeva@company.kz</td><td>2022-04-12</td><td>480 000</td><td>OK</td><td></td></tr>
+<tr><td>1030</td><td>Ерболат Құдайберген</td><td>Network Engineer</td><td>y.kudaibergen@company.kz</td><td>2019-03-25</td><td>570 000</td><td>OK</td><td></td></tr>
+<tr><td>1002</td><td>Ерлан Қасымов</td><td>SysAdmin</td><td>e.kassymov@company.kz</td><td>2019-09-01</td><td>520 000</td><td>OK</td><td></td></tr>
+<tr><td>1017</td><td>Жанна Ғабитова</td><td>Data Engineer</td><td>zh.gabitova@company.kz</td><td>2023-04-01</td><td>620 000</td><td>OK</td><td></td></tr>
+<tr><td>1018</td><td>Ілияс Нұрпейіс</td><td>Support Engineer</td><td>i.nurpeiis@company.kz</td><td>2024-02-20</td><td>350 000</td><td>OK</td><td></td></tr>
+<tr><td>1004</td><td>Олжас Сейітов</td><td>DevOps</td><td>o.seitov@company.kz</td><td>2020-11-02</td><td>700 000</td><td>OK</td><td></td></tr>
+<tr><td>1023</td><td>Сауле Оспанова</td><td>Security Analyst</td><td>s.ospanova@company.kz</td><td>2022-10-03</td><td>590 000</td><td>OK</td><td></td></tr>
+</table>
+<h2>Finance - 8 people, salary total 4 110 000</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeID</th><th>FullName</th><th>Position</th><th>Email</th><th>HireDate</th><th>Salary</th><th>Status</th><th>Issue</th></tr>
+<tr><td>1019</td><td>Анна Смирнова</td><td>Payroll Specialist</td><td>a.smirnova@company.kz</td><td>2020-12-15</td><td>440 000</td><td>OK</td><td></td></tr>
+<tr><td>1008</td><td>Гүлнар Әбілова</td><td>Accountant</td><td>g.abilova@company.kz</td><td>2020-03-03</td><td>470 000</td><td>OK</td><td></td></tr>
+<tr><td>1024</td><td>Даурен Шәкенов</td><td>Auditor</td><td>d.shakenov@company.kz</td><td>2021-02-14</td><td>530 000</td><td>OK</td><td></td></tr>
+<tr><td>1029</td><td>Жансая Өмірзақ</td><td>Treasury Analyst</td><td>zh.omirzak@company.kz</td><td>2023-11-20</td><td>480 000</td><td>OK</td><td></td></tr>
+<tr><td>1035</td><td>Марат Исаев</td><td>Tax Specialist</td><td>m.issayev@company.kz</td><td>2018-01-29</td><td>510 000</td><td>OK</td><td></td></tr>
+<tr><td>1010</td><td>Нұрсұлтан Ермеков</td><td>Chief Accountant</td><td>n.yermekov@company.kz</td><td>2017-10-10</td><td>720 000</td><td>OK</td><td></td></tr>
+<tr><td>1009</td><td>Сергей Петров</td><td>Financial Analyst</td><td>s.petrov@company.kz</td><td>2019-02-28</td><td>560 000</td><td>OK</td><td></td></tr>
+<tr><td>1042</td><td>Тест Тестов</td><td>Accountant</td><td>test@company.kz</td><td>31.02.2023</td><td>400 000</td><td>FLAGGED</td><td>impossible date &#39;31.02.2023&#39;; looks like a test record</td></tr>
+</table>
+<h2>HR - 7 people, salary total 2 850 000</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeID</th><th>FullName</th><th>Position</th><th>Email</th><th>HireDate</th><th>Salary</th><th>Status</th><th>Issue</th></tr>
+<tr><td>1006</td><td>Алия Бекова</td><td>Recruiter</td><td>a.bekova@company.kz</td><td>2023-01-15</td><td>380 000</td><td>OK</td><td></td></tr>
+<tr><td>1033</td><td>Ләззат Сәрсенова</td><td>Payroll Officer</td><td>l.sarsenova@company.kz</td><td>2022-09-05</td><td>400 000</td><td>OK</td><td></td></tr>
+<tr><td>1021</td><td>Мадина Ахметжанова</td><td>Training Coordinator</td><td>m.akhmetzhanova@company.kz</td><td>2021-05-17</td><td>390 000</td><td>OK</td><td></td></tr>
+<tr><td>1005</td><td>Мария Иванова</td><td>HR Manager</td><td>m.ivanova@company.kz</td><td>2018-06-01</td><td>450 000</td><td>OK</td><td></td></tr>
+<tr><td>1027</td><td>Ольга Ковалева</td><td>HR Generalist</td><td>o.kovaleva@company.kz</td><td>2017-08-21</td><td>420 000</td><td>OK</td><td></td></tr>
+<tr><td>1038</td><td>Светлана Ли</td><td>Benefits Specialist</td><td>s.li@company.kz</td><td>2021-02-14</td><td>410 000</td><td>OK</td><td></td></tr>
+<tr><td>1007</td><td>Тимур Ахметов</td><td>HR Specialist</td><td>t.akhmetov@company.kz</td><td>2022-07-19</td><td>400 000</td><td>OK</td><td></td></tr>
+</table>
+<h2>Sales - 8 people, salary total 3 590 000</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeID</th><th>FullName</th><th>Position</th><th>Email</th><th>HireDate</th><th>Salary</th><th>Status</th><th>Issue</th></tr>
+<tr><td>1041</td><td></td><td>Sales Representative</td><td>n.a@company.kz</td><td>2024-01-15</td><td>360 000</td><td>FLAGGED</td><td>FullName empty</td></tr>
+<tr><td>1012</td><td>Арман Жаксылыков</td><td>Account Executive</td><td>a.zhaksylykov@company.kz</td><td>2023-07-14</td><td>420 000</td><td>OK</td><td></td></tr>
+<tr><td>1011</td><td>Динара Сапарова</td><td>Sales Manager</td><td>d.saparova@company.kz</td><td>2021-08-23</td><td>500 000</td><td>OK</td><td></td></tr>
+<tr><td>1013</td><td>Елена Ким</td><td>Sales Representative</td><td>e.kim@company.kz</td><td>2022-01-10</td><td>390 000</td><td>OK</td><td></td></tr>
+<tr><td>1031</td><td>Индира Мусина</td><td>Key Account Manager</td><td>i.mussina@company.kz</td><td>2020-04-14</td><td>550 000</td><td>OK</td><td></td></tr>
+<tr><td>1025</td><td>Камила Рахимова</td><td>Sales Representative</td><td>k.rakhimova@company.kz</td><td>2024-03-11</td><td>370 000</td><td>OK</td><td></td></tr>
+<tr><td>1020</td><td>Қайрат Үсенов</td><td>Regional Manager</td><td>k.ussenov@company.kz</td><td>2016-09-30</td><td>640 000</td><td>OK</td><td></td></tr>
+<tr><td>1036</td><td>Томирис Ахмет</td><td>Sales Representative</td><td>t.akhmet@company.kz</td><td>2024-08-19</td><td>360 000</td><td>OK</td><td></td></tr>
+</table>
+<h2>Operations - 7 people, salary total 3 220 000</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeID</th><th>FullName</th><th>Position</th><th>Email</th><th>HireDate</th><th>Salary</th><th>Status</th><th>Issue</th></tr>
+<tr><td>1015</td><td>Әсел Төлеуова</td><td>Warehouse Lead</td><td>a.toleuova@company.kz</td><td>2019-09-09</td><td>410 000</td><td>OK</td><td></td></tr>
+<tr><td>1014</td><td>Бауыржан Омаров</td><td>Logistics Coordinator</td><td>b.omarov@company.kz</td><td>2020-05-05</td><td>430 000</td><td>OK</td><td></td></tr>
+<tr><td>1022</td><td>Виктор Ли</td><td>Procurement Specialist</td><td>v.li@company.kz</td><td>2022-07-18</td><td>460 000</td><td>OK</td><td></td></tr>
+<tr><td>1037</td><td>Ғалым Нұрбеков</td><td>Shift Supervisor</td><td>g.nurbekov@company.kz</td><td>2016-05-23</td><td>490 000</td><td>OK</td><td></td></tr>
+<tr><td>1028</td><td>Нұрлан Бекжанов</td><td>Driver</td><td>n.bekzhanov@company.kz</td><td>2023-06-06</td><td>300 000</td><td>OK</td><td></td></tr>
+<tr><td>1032</td><td>Павел Новиков</td><td>Facility Manager</td><td>p.novikov@company.kz</td><td>2021-11-11</td><td>450 000</td><td>OK</td><td></td></tr>
+<tr><td>1016</td><td>Руслан Мухамедов</td><td>Operations Manager</td><td>r.mukhamedov@company.kz</td><td>2018-12-01</td><td>680 000</td><td>OK</td><td></td></tr>
+</table>
+<h2>(no department) - 1 person, salary total 450 000</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeID</th><th>FullName</th><th>Position</th><th>Email</th><th>HireDate</th><th>Salary</th><th>Status</th><th>Issue</th></tr>
+<tr><td>1040</td><td>Карина Ли</td><td>Analyst</td><td>k.li@company.kz</td><td>2022-05-05</td><td>450 000</td><td>FLAGGED</td><td>Department empty</td></tr>
+</table>
+<h2>Flagged rows (4)</h2><p class='note'>Kept in the CSV and in the totals. Each needs an answer from HR.</p><table>
+<colgroup><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeID</th><th>FullName</th><th>Department</th><th>Email</th><th>HireDate</th><th>Issue</th></tr>
+<tr><td>1039</td><td>Бекзат Ғазизов</td><td>IT</td><td></td><td>2023-02-01</td><td>Email empty</td></tr>
+<tr><td>1042</td><td>Тест Тестов</td><td>Finance</td><td>test@company.kz</td><td>31.02.2023</td><td>impossible date &#39;31.02.2023&#39;; looks like a test record</td></tr>
+<tr><td>1041</td><td></td><td>Sales</td><td>n.a@company.kz</td><td>2024-01-15</td><td>FullName empty</td></tr>
+<tr><td>1040</td><td>Карина Ли</td><td></td><td>k.li@company.kz</td><td>2022-05-05</td><td>Department empty</td></tr>
+</table>
+<h2>Duplicates removed (5)</h2><p class='note'>Second row with the same EmployeeID; the first row was kept.</p><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeID</th><th>Row</th><th>KeptRow</th><th>FullName</th><th>Email</th><th>Department</th><th>HireDate</th><th>SameAfterCleaning</th></tr>
+<tr><td>1001</td><td>17</td><td>16</td><td>Айгерим Нурланова</td><td>a.nurlanova@company.kz</td><td>IT</td><td>2021-03-15</td><td>yes</td></tr>
+<tr><td>1011</td><td>29</td><td>19</td><td>Динара Сапарова</td><td>d.saparova@company.kz</td><td>Sales</td><td>2021-08-23</td><td>yes</td></tr>
+<tr><td>1033</td><td>34</td><td>27</td><td>Ләззат Сәрсенова</td><td>l.sarsenova@company.kz</td><td>HR</td><td>2022-09-05</td><td>yes</td></tr>
+<tr><td>1020</td><td>45</td><td>37</td><td>Қайрат Үсенов</td><td>k.ussenov@company.kz</td><td>Sales</td><td>2016-09-30</td><td>yes</td></tr>
+<tr><td>1005</td><td>47</td><td>39</td><td>Мария Иванова</td><td>m.ivanova@company.kz</td><td>HR</td><td>2018-06-01</td><td>yes</td></tr>
+</table>
+<h2>Dates read as month/day</h2><p class='note'>Slash dates in this export are month/day/year (e.g. 8/19/2024, 9/30/2016). These could also be read day-first; confirm with HR.</p><table>
+<colgroup><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeID</th><th>FullName</th><th>In file</th><th>Read as</th></tr>
+<tr><td>1003</td><td>Дана Жұмабаева</td><td>4/12/2022</td><td>2022-04-12</td></tr>
+<tr><td>1016</td><td>Руслан Мухамедов</td><td>12/1/2018</td><td>2018-12-01</td></tr>
+</table>
+</body>
+</html>

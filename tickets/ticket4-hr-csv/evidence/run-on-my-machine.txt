@@ -1,0 +1,48 @@
+**********************
+Начало расшифровки PowerShell
+Время начала: 20261218175001
+Имя пользователя: AZG14\kadik
+Пользователь, от имени которого выполняется запуск: AZG14\kadik
+Имя конфигурации: 
+Компьютер: AZG14 (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe
+Идентификатор процесса: 20584
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Расшифровка начата, выходной файл — .\evidence\run-on-my-machine.txt
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
+
+Input            : C:\GG\OSA github\tickets\ticket4-hr-csv\input\staff-raw.csv
+Encoding         : UTF-8 without BOM, CRLF
+Rows in          : 47
+Duplicates       : 5 removed
+Flagged          : 4 (kept, cannot be repaired automatically)
+OK               : 38
+Check            : 38 + 4 + 5 = 47
+Repaired         : 12 names, 4 e-mails, 23 departments, 21 dates
+
+
+Department      Headcount OK Flagged SalaryTotal
+----------      --------- -- ------- -----------
+IT                     11 10       1 6 180 000
+Finance                 8  7       1 4 110 000
+HR                      7  7       0 2 850 000
+Sales                   8  7       1 3 590 000
+Operations              7  7       0 3 220 000
+(no department)         1  0       1 450 000
+
+Written          : C:\GG\OSA github\tickets\ticket4-hr-csv\output\staff-clean.csv
+                   C:\GG\OSA github\tickets\ticket4-hr-csv\output\staff-report.html
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> Stop-Transcript
+**********************
+Завершение расшифровки PowerShell
+Время окончания: 20261218175010
+**********************

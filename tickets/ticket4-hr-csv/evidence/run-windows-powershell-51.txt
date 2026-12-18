@@ -1,0 +1,57 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261218171222
+Имя пользователя: AZG14\kadik
+Запуск от имени пользователя: AZG14\kadik
+Имя конфигурации: 
+Компьютер: AZG14 (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 10620
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл .\evidence\run-windows-powershell-51.txt
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> $PSVersionTable.PSVersion
+
+Major  Minor  Build  Revision
+-----  -----  -----  --------
+5      1      26100  10248
+
+
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
+
+Input            : C:\GG\OSA github\tickets\ticket4-hr-csv\input\staff-raw.csv
+Encoding         : UTF-8 without BOM, CRLF
+Rows in          : 47
+Duplicates       : 5 removed
+Flagged          : 4 (kept, cannot be repaired automatically)
+OK               : 38
+Check            : 38 + 4 + 5 = 47
+Repaired         : 12 names, 4 e-mails, 23 departments, 21 dates
+
+
+Department      Headcount OK Flagged SalaryTotal
+----------      --------- -- ------- -----------
+IT                     11 10       1 6 180 000
+Finance                 8  7       1 4 110 000
+HR                      7  7       0 2 850 000
+Sales                   8  7       1 3 590 000
+Operations              7  7       0 3 220 000
+(no department)         1  0       1 450 000
+
+
+Written          : C:\GG\OSA github\tickets\ticket4-hr-csv\output\staff-clean.csv
+                   C:\GG\OSA github\tickets\ticket4-hr-csv\output\staff-report.html
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> "Exit code: $LASTEXITCODE"
+Exit code: 0
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261218171243
+**********************

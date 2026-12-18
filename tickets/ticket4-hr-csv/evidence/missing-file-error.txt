@@ -1,0 +1,29 @@
+**********************
+Начало расшифровки PowerShell
+Время начала: 20261218174938
+Имя пользователя: AZG14\kadik
+Пользователь, от имени которого выполняется запуск: AZG14\kadik
+Имя конфигурации: 
+Компьютер: AZG14 (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe
+Идентификатор процесса: 20584
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Расшифровка начата, выходной файл — .\evidence\missing-file-error.txt
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> .\Build-StaffReport.ps1 -InputPath .\input\no-such-file.csv -OutputDir .\output
+ERROR: Input file not found: .\input\no-such-file.csv
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> "Exit code: $LASTEXITCODE"
+Exit code: 1
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> Stop-Transcript
+**********************
+Завершение расшифровки PowerShell
+Время окончания: 20261218174953
+**********************

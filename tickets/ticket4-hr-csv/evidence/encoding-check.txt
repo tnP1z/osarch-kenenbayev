@@ -1,0 +1,41 @@
+**********************
+Начало расшифровки PowerShell
+Время начала: 20261218174708
+Имя пользователя: AZG14\kadik
+Пользователь, от имени которого выполняется запуск: AZG14\kadik
+Имя конфигурации: 
+Компьютер: AZG14 (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe
+Идентификатор процесса: 20584
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Расшифровка начата, выходной файл — .\evidence\encoding-check.txt
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> Format-Hex .\input\staff-raw.csv | Select-Object -First 1
+
+   Label: C:\GG\OSA github\tickets\ticket4-hr-csv\input\staff-raw.csv
+
+          Offset Bytes                                           Ascii
+                 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+          ------ ----------------------------------------------- -----
+0000000000000000 45 6D 70 6C 6F 79 65 65 49 44 2C 46 75 6C 6C 4E EmployeeID,FullN
+
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> powershell.exe -NoProfile -Command "Import-Csv .\input\staff-raw.csv | Select-Object -First 3 EmployeeID, FullName | Export-Csv .\evidence\ps51-default-read.csv -NoTypeInformation -Encoding UTF8"
+
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> Get-Content .\evidence\ps51-default-read.csv -Encoding utf8
+"EmployeeID","FullName"
+"1022","Виктор Ли"
+"1014","Бауыржан Омаров"
+"1042","Тест Тестов"
+PS C:\GG\OSA github\tickets\ticket4-hr-csv> Stop-Transcript
+**********************
+Завершение расшифровки PowerShell
+Время окончания: 20261218174904
+**********************

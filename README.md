@@ -55,5 +55,6 @@ Week 10 — `Process Explorer` : [tools/____.md](tools/)
 | labs\lab07-cli-dojo | Claude AI | Lab 7 — commands for the challenges, troubleshooting, README drafted from my own output file |
 | labs\lab08-bandit | Claude AI | Lab 8 — explanations and commands for Bandit levels, bash.sh structure, troubleshooting, README drafted from my own runs and evidence |
 |labs\lab09-powershell-help | Claude AI | Lab 9 — clarified and polished my README  |
+ ticket4-hr-csvс| Claude AI | input analysis, script, README draft from my transcripts |
 > Declaring this costs nothing. Not declaring it, when it comes up at the
 > defence, costs the assignment.

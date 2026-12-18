@@ -1,0 +1,107 @@
+
+Имя
+    C:\GG\OSA github\tickets\ticket4-hr-csv\Build-StaffReport.ps1
+    
+Краткий обзор
+    Cleans the HR staff export and builds a report by department.
+    
+    
+СИНТАКСИС
+    C:\GG\OSA github\tickets\ticket4-hr-csv\Build-StaffReport.ps1 [-InputPath] <String> [-OutputDir] <String> [[-DateFormats] <String[]>] [<CommonParameters>]
+    
+    
+ОПИСАНИЕ
+    Reads the monthly HR staff CSV, cleans it and writes two files to -OutputDir:
+        staff-clean.csv    one row per employee, flagged rows included (UTF-8 with BOM for Excel)
+        staff-report.html  totals by department, one section per department, flagged rows,
+                           duplicates removed, and dates that were read as month/day
+    
+    What it repairs:
+        - spaces around values, repeated spaces inside names
+        - names in CAPS or lower case  -> Title Case (ru-RU rules, Kazakh letters included)
+        - e-mail in capitals           -> lower case
+        - department spellings         -> IT, Finance, HR, Sales, Operations
+        - dates dd.MM.yyyy, M/d/yyyy   -> yyyy-MM-dd
+        - input saved as Windows-1251  -> read correctly (UTF-8 is tried first)
+    
+    What it removes: a second row with the same EmployeeID. The first is kept. If the
+    two rows differ after cleaning, the kept row is also flagged.
+    
+    What it flags (kept in the output, Status = FLAGGED, reason in Issue):
+        empty EmployeeID, FullName, Email or Department; an impossible or unknown date;
+        a salary that is not a whole number; an e-mail that is not an address;
+        a row that looks like a test record.
+    
+    Every row is accounted for: rows in = OK + flagged + duplicates removed.
+    Runs in Windows PowerShell 5.1 and PowerShell 7, on Windows, Linux and macOS.
+    
+
+ПАРАМЕТРЫ
+    -InputPath <String>
+        Path to the source CSV.
+        
+        Обязательно?                    true
+        Позиция?                    1
+        Значение по умолчанию                
+        Принимать входные данные конвейера?       false
+        Псевдонимы                      
+        Принимать подстановочные знаки?  false
+        
+    -OutputDir <String>
+        Directory for staff-clean.csv and staff-report.html. Created if it does not exist.
+        
+        Обязательно?                    true
+        Позиция?                    2
+        Значение по умолчанию                
+        Принимать входные данные конвейера?       false
+        Псевдонимы                      
+        Принимать подстановочные знаки?  false
+        
+    -DateFormats <String[]>
+        Date formats accepted in HireDate, tried in order. The default reads slash dates as
+        month/day/year, the way this export writes them. Change it here if the HR system changes.
+        
+        Обязательно?                    false
+        Позиция?                    3
+        Значение по умолчанию                @('yyyy-MM-dd', 'dd.MM.yyyy', 'M/d/yyyy')
+        Принимать входные данные конвейера?       false
+        Псевдонимы                      
+        Принимать подстановочные знаки?  false
+        
+    <CommonParameters>
+        Этот командлет поддерживает общие параметры: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer, PipelineVariable и OutVariable. Дополнительные сведения см. в разделе
+        about_CommonParameters (https://go.microsoft.com/fwlink/?LinkID=113216). 
+    
+ВХОДНЫЕ ДАННЫЕ
+    
+ВЫХОДНЫЕ ДАННЫЕ
+    
+ПРИМЕЧАНИЯ
+    
+    Exit codes: 0 = report written, 1 = input file not found, 2 = input could not be read as CSV.
+    
+    -------------------------- ПРИМЕР 1 --------------------------
+    
+    PS > .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
+    
+    
+    
+    
+    
+    
+    -------------------------- ПРИМЕР 2 --------------------------
+    
+    PS > .\Build-StaffReport.ps1 -InputPath .\january.csv -OutputDir .\out -DateFormats 'yyyy-MM-dd','dd/MM/yyyy'
+    Same tool for a file whose slash dates are day/month.
+    
+    
+    
+    
+    
+    
+    
+СВЯЗАННЫЕ ССЫЛКИ
+
+
